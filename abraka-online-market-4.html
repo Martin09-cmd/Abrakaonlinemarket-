@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Abraka Online Market</title>
+<meta name="description" content="Buy and sell in Abraka without stress. Local marketplace for electronics, fashion, food, handwork and services."/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ===== ABRAKA ONLINE MARKET - MAIN STYLES ===== */
+:root {
+  --g: #1a7a4a;
+  --gl: #22a663;
+  --gold: #e8a020;
+  --dark: #0d1f15;
+  --surf: #f5f7f5;
+  --gray: #6b7a70;
+  --bdr: #d4e0d8;
+  --red: #c0392b;
+  --blue: #1a6fa8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--surf); color: var(--dark); padding-bottom: 70px; }
+
+/*  NAV  */
+nav {
+  position: sticky; top: 0; z-index: 999;
+  background: var(--dark);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; height: 60px;
+  box-shadow: 0 2px 20px rgba(0,0,0,.4);
+}
+.logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.2rem; font-weight: 900; line-height: 1.1; }
+.logo small { color: #aaa; font-size: .58rem; letter-spacing: 2px; text-transform: uppercase; display: block; font-family: 'DM Sans', sans-serif; }
+.nav-right { display: flex; gap: 8px; }
+
+/*  BUTTONS  */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 9px 16px; border-radius: 8px; border: none;
+  font-family: 'DM Sans', sans-serif; font-size: .82rem; font-weight: 600;
+  cursor: pointer; transition: all .2s; text-decoration: none;
+}
+.btn-ghost { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); }
+.btn-ghost:hover { background: var(--gold); color: var(--dark); }
+.btn-green { background: var(--gl); color: #fff; }
+.btn-green:hover { background: var(--g); }
+.btn-gold { background: var(--gold); color: var(--dark); }
+.btn-gold:hover { background: #f5c842; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-red:hover { background: #a93226; }
+.btn-full { width: 100%; justify-content: center; padding: 13px; font-size: .95rem; border-radius: 10px; margin-bottom: 8px; }
+
+/*  FREE BAR  */
+.free-bar { background: linear-gradient(90deg, var(--gl), var(--g)); color: #fff; text-align: center; padding: 10px; font-size: .82rem; font-weight: 600; }
+.free-bar span { background: rgba(255,255,255,.2); padding: 2px 10px; border-radius: 100px; margin-left: 6px; font-size: .72rem; }
+
+/*  BOTTOM NAV  */
+.bnav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+  background: var(--dark); display: flex;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.bni {
+  flex: 1; display: flex !important; flex-direction: column; align-items: center;
+  justify-content: center; padding: 8px 4px;
+  cursor: pointer; color: rgba(255,255,255,.4); font-size: .58rem; font-weight: 600; gap: 3px;
+  position: relative; transition: color .2s;
+}
+.bni.active { color: var(--gold); }
+.bni-icon { font-size: .95rem; }
+.notif-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--red);
+  position: absolute; top: 5px; right: calc(50% - 12px); display: none;
+}
+.notif-dot.show { display: block; }
+
+/*  PAGES  */
+.page { display: none; }
+.page.active { display: block; }
+
+/*  HERO  */
+.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, #1a3a28 60%, #0f4f2a 100%);
+  color: #fff; padding: 50px 18px 42px; text-align: center;
+}
+.hero-badge {
+  display: inline-block; background: rgba(232,160,32,.18);
+  border: 1px solid rgba(232,160,32,.5); color: #f5c842;
+  font-size: .7rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 100px; margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 900; line-height: 1.15; margin-bottom: 12px;
+}
+.hero h1 em { color: var(--gold); font-style: normal; }
+.hero p { color: rgba(255,255,255,.72); font-size: .9rem; max-width: 460px; margin: 0 auto 24px; line-height: 1.65; }
+.hero-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.hero-stats { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; margin-top: 26px; }
+.hero-stat strong { display: block; font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+.hero-stat span { font-size: .68rem; color: rgba(255,255,255,.52); text-transform: uppercase; letter-spacing: 1px; }
+
+/*  STORIES  */
+.stories-wrap { display: flex; gap: 12px; overflow-x: auto; padding: 14px 16px; scrollbar-width: none; }
+.stories-wrap::-webkit-scrollbar { display: none; }
+.story-add-btn {
+  display: none; flex-direction: column; align-items: center; gap: 5px;
+  cursor: pointer; flex-shrink: 0;
+}
+.story-add-ring {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--surf); border: 2px dashed var(--bdr);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; color: var(--g); font-weight: 700;
+}
+.story-item { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; flex-shrink: 0; }
+.story-ring {
+  width: 56px; height: 56px; border-radius: 50%; padding: 2px;
+  background: linear-gradient(135deg, var(--gold), var(--g));
+  display: flex; align-items: center; justify-content: center;
+}
+.story-ring.seen { background: var(--bdr); }
+.story-avatar {
+  width: 50px; height: 50px; border-radius: 50%; background: var(--dark);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: .9rem; overflow: hidden;
+}
+.story-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.story-name { font-size: .62rem; color: var(--dark); font-weight: 600; max-width: 58px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/*  STORY VIEWER  */
+.story-viewer { position: fixed; inset: 0; z-index: 4000; background: #000; display: none; flex-direction: column; }
+.story-viewer.show { display: flex; }
+.story-progress { display: flex; gap: 3px; padding: 10px 10px 0; }
+.story-prog-bar { flex: 1; height: 3px; background: rgba(255,255,255,.3); border-radius: 2px; overflow: hidden; }
+.story-prog-fill { height: 100%; background: #fff; width: 0%; transition: width 5s linear; }
+.story-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
+.story-top-av { width: 36px; height: 36px; border-radius: 50%; background: var(--g); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: .85rem; }
+.story-top-name { color: #fff; font-weight: 600; font-size: .88rem; flex: 1; }
+.story-close { color: #fff; background: none; border: none; font-size: 1.5rem; cursor: pointer; padding: 4px; }
+.story-content { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px; }
+.story-content img { max-width: 100%; max-height: 100%; border-radius: 10px; object-fit: contain; }
+.story-text-only { color: #fff; text-align: center; font-size: 1rem; padding: 20px; line-height: 1.6; }
+.story-caption { position: absolute; bottom: 80px; left: 0; right: 0; padding: 16px; color: #fff; text-align: center; font-size: .88rem; background: linear-gradient(transparent, rgba(0,0,0,.7)); }
+
+/*  SEARCH  */
+.search-wrap { max-width: 600px; margin: -24px auto 0; position: relative; z-index: 10; padding: 0 16px; }
+.search-box { display: flex; background: #fff; border-radius: 12px; box-shadow: 0 6px 28px rgba(0,0,0,.18); overflow: hidden; }
+.search-box input { flex: 1; border: none; outline: none; padding: 14px 16px; font-family: 'DM Sans', sans-serif; font-size: .88rem; color: var(--dark); }
+.search-box select { border: none; border-left: 1.5px solid var(--bdr); padding: 0 10px; font-family: 'DM Sans', sans-serif; font-size: .8rem; color: var(--gray); background: #f8faf8; outline: none; cursor: pointer; }
+.search-box button { background: var(--g); color: #fff; border: none; padding: 0 18px; font-weight: 600; cursor: pointer; font-size: .88rem; transition: background .2s; }
+.search-box button:hover { background: var(--dark); }
+
+/*  CATEGORIES  */
+.cats { display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 16px; }
+.chip { padding: 6px 14px; border-radius: 100px; border: 1.5px solid var(--bdr); background: #fff; font-size: .78rem; font-weight: 500; cursor: pointer; transition: all .2s; color: var(--dark); white-space: nowrap; }
+.chip:hover, .chip.active { background: var(--g); border-color: var(--g); color: #fff; }
+
+/*  SECTIONS  */
+.section { padding: 20px 16px; }
+.sec-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--dark); }
+.sec-sub { color: var(--gray); font-size: .82rem; margin-top: 4px; margin-bottom: 18px; }
+
+/*  CARDS GRID  */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; max-width: 1060px; margin: 0 auto; }
+.card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.07); transition: all .22s; cursor: pointer; position: relative; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(26,122,74,.14); }
+.card-img { height: 160px; background: var(--bdr); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; }
+.card-img .no-img { font-size: .76rem; color: var(--gray); font-weight: 600; background: var(--surf); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; }
+.badge-cat { position: absolute; top: 8px; left: 8px; background: var(--g); color: #fff; font-size: .62rem; font-weight: 600; padding: 2px 8px; border-radius: 100px; text-transform: uppercase; }
+.badge-new { position: absolute; top: 8px; right: 8px; background: var(--gold); color: var(--dark); font-size: .62rem; font-weight: 700; padding: 2px 8px; border-radius: 100px; }
+.badge-sold { position: absolute; top: 8px; right: 8px; background: var(--red); color: #fff; font-size: .62rem; font-weight: 700; padding: 2px 8px; border-radius: 100px; }
+.badge-feat { position: absolute; top: 8px; right: 8px; background: #e8a020; color: #fff; font-size: .62rem; font-weight: 700; padding: 2px 8px; border-radius: 100px; }
+.wish-btn { position: absolute; bottom: 8px; right: 8px; background: rgba(255,255,255,.92); border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; font-size: .9rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.wish-btn.saved { color: var(--red); }
+.card-body { padding: 13px; }
+.card-cond { display: inline-block; font-size: .65rem; color: var(--gray); background: var(--surf); padding: 2px 8px; border-radius: 100px; border: 1px solid var(--bdr); margin-bottom: 5px; }
+.card-title { font-weight: 600; font-size: .88rem; margin-bottom: 4px; color: var(--dark); line-height: 1.35; }
+.card-price { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--g); margin-bottom: 5px; }
+.card-price .old-price { text-decoration: line-through; color: var(--gray); font-size: .78rem; font-family: 'DM Sans', sans-serif; margin-left: 5px; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 5px; }
+.seller-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gl); display: inline-block; margin-right: 4px; }
+.seller-name { font-size: .72rem; color: var(--gray); }
+.card-stars { font-size: .7rem; color: var(--gold); }
+.card-actions { display: flex; gap: 5px; margin-top: 8px; }
+.card-del-btn { flex: 1; padding: 6px; font-size: .72rem; border-radius: 6px; border: none; background: var(--red); color: #fff; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 600; }
+.card-sold-btn { flex: 1; padding: 6px; font-size: .72rem; border-radius: 6px; border: none; background: var(--gray); color: #fff; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 600; }
+.card-sold-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; }
+.card-sold-overlay span { background: var(--red); color: #fff; font-weight: 900; font-size: 1.1rem; padding: 6px 18px; border-radius: 8px; letter-spacing: 2px; }
+
+/*  FEATURED STRIP  */
+.featured-strip { padding: 12px 16px; }
+.featured-label { font-size: .72rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.featured-scroll { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; }
+.featured-scroll::-webkit-scrollbar { display: none; }
+.feat-card { min-width: 180px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(232,160,32,.15); border: 1.5px solid rgba(232,160,32,.3); flex-shrink: 0; cursor: pointer; transition: all .2s; }
+.feat-card:hover { transform: translateY(-2px); }
+.feat-card-img { height: 100px; background: var(--bdr); overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: .72rem; color: var(--gray); }
+.feat-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.feat-card-body { padding: 8px 10px; }
+.feat-card-title { font-size: .78rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feat-card-price { font-family: 'Playfair Display', serif; font-size: .92rem; font-weight: 700; color: var(--gold); }
+
+/*  LEADERBOARD  */
+.leaderboard { background: var(--dark); padding: 28px 16px; }
+.leaderboard .sec-title { color: #fff; margin-bottom: 16px; }
+.leader-list { max-width: 600px; margin: 0 auto; }
+.leader-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: rgba(255,255,255,.06); border-radius: 11px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,.08); }
+.leader-rank { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 900; width: 28px; text-align: center; flex-shrink: 0; }
+.rank-1 { color: #FFD700; } .rank-2 { color: #C0C0C0; } .rank-3 { color: #CD7F32; } .rank-4, .rank-5 { color: rgba(255,255,255,.4); }
+.leader-av { width: 40px; height: 40px; border-radius: 50%; background: var(--g); color: #fff; font-weight: 700; font-size: .9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+.leader-av img { width: 100%; height: 100%; object-fit: cover; }
+.leader-info { flex: 1; }
+.leader-info strong { color: #fff; font-size: .88rem; display: block; }
+.leader-info span { color: rgba(255,255,255,.5); font-size: .72rem; }
+.leader-badge { background: var(--gold); color: var(--dark); font-size: .65rem; font-weight: 700; padding: 2px 8px; border-radius: 100px; }
+
+/*  SERVICES  */
+.services-hero { background: linear-gradient(135deg, var(--dark), #1a3a28); padding: 32px 16px; text-align: center; color: #fff; }
+.services-hero h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; margin-bottom: 8px; }
+.services-hero p { color: rgba(255,255,255,.7); font-size: .88rem; max-width: 440px; margin: 0 auto; }
+.srv-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; padding: 20px 16px; max-width: 800px; margin: 0 auto; }
+.srv-cat { background: #fff; border-radius: 12px; padding: 18px 12px; text-align: center; cursor: pointer; transition: all .22s; box-shadow: 0 2px 10px rgba(0,0,0,.07); border: 2px solid transparent; }
+.srv-cat:hover, .srv-cat.active { border-color: var(--g); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,122,74,.15); }
+.srv-cat-icon { font-size: .9rem; font-weight: 800; color: var(--g); margin-bottom: 6px; font-family: 'Playfair Display', serif; }
+.srv-cat-name { font-size: .78rem; font-weight: 700; color: var(--dark); }
+.srv-cat-count { font-size: .68rem; color: var(--gray); margin-top: 2px; }
+
+/*  PEOPLE  */
+.people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; max-width: 980px; margin: 0 auto; padding: 0 16px; }
+.person-card { background: #fff; border-radius: 13px; padding: 18px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,.07); cursor: pointer; transition: all .2s; }
+.person-card:hover { transform: translateY(-2px); }
+.person-avatar { width: 54px; height: 54px; border-radius: 50%; background: var(--g); color: #fff; font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; overflow: hidden; }
+.person-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.person-name { font-weight: 700; font-size: .88rem; color: var(--dark); margin-bottom: 2px; }
+.person-type { font-size: .72rem; color: var(--gray); margin-bottom: 6px; }
+.person-stars { font-size: .72rem; color: var(--gold); margin-bottom: 9px; }
+.person-btns { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.pbt { padding: 6px 12px; border-radius: 7px; font-size: .72rem; font-weight: 600; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .2s; }
+.pbt-green { background: var(--gl); color: #fff; }
+.pbt-green:hover { background: var(--g); }
+.pbt-outline { background: var(--surf); color: var(--g); border: 1.5px solid var(--g); }
+.pbt-outline:hover { background: var(--g); color: #fff; }
+.pbt-gray { background: #e8f5ee; color: var(--g); cursor: default; }
+.pbt-border { background: var(--surf); color: var(--dark); border: 1.5px solid var(--bdr); }
+.verified-badge { background: var(--blue); color: #fff; font-size: .58rem; font-weight: 700; padding: 1px 6px; border-radius: 100px; margin-left: 4px; vertical-align: middle; }
+
+/*  REQUEST CARDS  */
+.req-card { display: flex; align-items: center; gap: 12px; padding: 13px 16px; background: #fff; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.07); }
+.req-av { width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: var(--dark); font-weight: 700; font-size: 1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+.req-av img { width: 100%; height: 100%; object-fit: cover; }
+.req-info { flex: 1; }
+.req-info strong { display: block; font-size: .88rem; }
+.req-info span { font-size: .74rem; color: var(--gray); }
+.req-btns { display: flex; gap: 6px; }
+.req-acc { padding: 6px 12px; border-radius: 7px; font-size: .72rem; font-weight: 600; border: none; cursor: pointer; background: var(--gl); color: #fff; font-family: 'DM Sans', sans-serif; }
+.req-dec { padding: 6px 12px; border-radius: 7px; font-size: .72rem; font-weight: 600; border: 1.5px solid var(--bdr); cursor: pointer; background: #fff; color: var(--gray); font-family: 'DM Sans', sans-serif; }
+
+/*  CHAT  */
+.chat-layout { display: flex; height: calc(100vh - 130px); max-width: 900px; margin: 0 auto; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,.1); }
+.chat-sidebar { width: 240px; border-right: 1px solid var(--bdr); display: flex; flex-direction: column; flex-shrink: 0; }
+.chat-sidebar-header { padding: 14px; font-weight: 700; font-size: .9rem; border-bottom: 1px solid var(--bdr); background: var(--surf); }
+.chat-list { flex: 1; overflow-y: auto; }
+.chat-item { padding: 12px 14px; cursor: pointer; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--bdr); transition: background .15s; }
+.chat-item:hover, .chat-item.active { background: #f0faf5; }
+.chat-item-av { width: 38px; height: 38px; border-radius: 50%; background: var(--g); color: #fff; font-weight: 700; font-size: .88rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+.chat-item-av img { width: 100%; height: 100%; object-fit: cover; }
+.chat-item-info { flex: 1; min-width: 0; }
+.chat-item-name { font-size: .82rem; font-weight: 600; color: var(--dark); }
+.chat-item-preview { font-size: .72rem; color: var(--gray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.chat-unread { background: var(--g); color: #fff; font-size: .65rem; font-weight: 700; padding: 2px 6px; border-radius: 100px; flex-shrink: 0; }
+.chat-main { flex: 1; display: flex; flex-direction: column; }
+.chat-top { padding: 13px 16px; border-bottom: 1px solid var(--bdr); display: flex; align-items: center; gap: 10px; background: var(--surf); }
+.chat-top-av { width: 36px; height: 36px; border-radius: 50%; background: var(--g); color: #fff; font-weight: 700; font-size: .85rem; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.chat-top-av img { width: 100%; height: 100%; object-fit: cover; }
+.chat-top-name { font-weight: 700; font-size: .88rem; color: var(--dark); }
+.chat-top-status { font-size: .7rem; color: var(--gl); }
+.chat-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: #f9fcfa; }
+.msg-bubble { max-width: 72%; padding: 9px 12px; border-radius: 12px; font-size: .83rem; line-height: 1.45; word-break: break-word; }
+.msg-bubble.mine { background: var(--g); color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+.msg-bubble.theirs { background: #fff; color: var(--dark); align-self: flex-start; border-bottom-left-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.msg-time { font-size: .62rem; opacity: .65; margin-top: 3px; text-align: right; }
+.chat-input-area { padding: 10px 12px; border-top: 1px solid var(--bdr); display: flex; gap: 8px; background: #fff; }
+.chat-input { flex: 1; border: 1.5px solid var(--bdr); border-radius: 20px; padding: 9px 14px; font-family: 'DM Sans', sans-serif; font-size: .85rem; outline: none; }
+.chat-input:focus { border-color: var(--g); }
+.chat-send-btn { background: var(--g); color: #fff; border: none; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background .2s; }
+.chat-send-btn:hover { background: var(--dark); }
+.chat-empty-state { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--gray); font-size: .88rem; }
+
+/*  PROFILE  */
+.profile-cover { height: 130px; background: linear-gradient(135deg, var(--dark), #1a3a28); position: relative; overflow: hidden; }
+.profile-cover img { width: 100%; height: 100%; object-fit: cover; }
+.profile-avatar-wrap { position: absolute; bottom: -32px; left: 18px; width: 68px; height: 68px; border-radius: 50%; border: 3px solid #fff; overflow: hidden; background: var(--g); }
+.profile-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.profile-avatar-text { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #fff; font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; }
+.profile-info { padding: 44px 18px 14px; }
+.profile-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 900; color: var(--dark); }
+.profile-type { font-size: .78rem; color: var(--gray); margin-top: 3px; }
+.profile-bio { font-size: .82rem; color: var(--dark); margin-top: 8px; line-height: 1.55; }
+.profile-rating { padding: 0 18px; font-size: .8rem; color: var(--gold); margin-bottom: 6px; }
+.profile-stats { display: flex; border-top: 1px solid var(--bdr); border-bottom: 1px solid var(--bdr); margin: 12px 0; }
+.profile-stat { flex: 1; text-align: center; padding: 12px 6px; border-right: 1px solid var(--bdr); }
+.profile-stat:last-child { border-right: none; }
+.profile-stat strong { display: block; font-size: 1.1rem; font-weight: 900; color: var(--dark); font-family: 'Playfair Display', serif; }
+.profile-stat span { font-size: .68rem; color: var(--gray); }
+.profile-actions { display: flex; gap: 8px; padding: 0 18px 14px; flex-wrap: wrap; }
+.post-compose { margin: 12px 18px; background: #fff; border-radius: 13px; padding: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.07); }
+.post-compose h4 { font-weight: 700; font-size: .85rem; margin-bottom: 10px; color: var(--dark); }
+.post-textarea { width: 100%; border: 1.5px solid var(--bdr); border-radius: 9px; padding: 10px 12px; font-family: 'DM Sans', sans-serif; font-size: .83rem; resize: none; outline: none; min-height: 68px; transition: border .2s; }
+.post-textarea:focus { border-color: var(--g); }
+.post-compose-actions { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
+.post-photo-btn { background: var(--surf); border: 1.5px solid var(--bdr); border-radius: 7px; padding: 7px 12px; font-size: .75rem; font-weight: 600; color: var(--dark); cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.feed { padding: 0 18px 20px; }
+.feed-post { background: #fff; border-radius: 13px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.feed-post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.feed-av { width: 36px; height: 36px; border-radius: 50%; background: var(--g); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: .82rem; flex-shrink: 0; overflow: hidden; }
+.feed-av img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.feed-post-name { font-weight: 700; font-size: .85rem; color: var(--dark); }
+.feed-post-time { font-size: .68rem; color: var(--gray); }
+.feed-post-text { font-size: .83rem; color: var(--dark); line-height: 1.55; margin-bottom: 9px; }
+.feed-post-img { width: 100%; border-radius: 9px; max-height: 260px; object-fit: cover; margin-bottom: 9px; }
+.feed-post-actions { display: flex; gap: 14px; border-top: 1px solid var(--bdr); padding-top: 8px; }
+.feed-action-btn { background: none; border: none; font-size: .75rem; color: var(--gray); cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 600; transition: color .2s; }
+.feed-action-btn.liked { color: var(--red); }
+
+/*  MODALS  */
+.overlay { display: none; position: fixed; inset: 0; z-index: 3000; background: rgba(13,31,21,.68); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 14px; }
+.overlay.show { display: flex; }
+.modal { background: #fff; border-radius: 18px; width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto; box-shadow: 0 22px 72px rgba(0,0,0,.28); animation: modal-in .28s cubic-bezier(.16,1,.3,1); }
+@keyframes modal-in { from { transform: translateY(36px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px 0; margin-bottom: 4px; }
+.modal-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 900; color: var(--dark); }
+.modal-close { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--surf); font-size: 1.1rem; cursor: pointer; color: var(--gray); transition: background .2s; }
+.modal-close:hover { background: var(--bdr); }
+.modal-body { padding: 14px 22px 26px; }
+.modal-sub { color: var(--gray); font-size: .84rem; margin-bottom: 16px; }
+
+/*  FORMS  */
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: .8rem; font-weight: 600; color: var(--dark); margin-bottom: 5px; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; border: 1.5px solid var(--bdr); border-radius: 10px;
+  padding: 11px 13px; font-family: 'DM Sans', sans-serif; font-size: .9rem;
+  color: var(--dark); outline: none; transition: border .2s; background: #fff;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--g); }
+.form-group textarea { resize: vertical; min-height: 85px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.free-box { background: #e8f8ef; border: 1.5px solid rgba(26,122,74,.28); border-radius: 12px; padding: 14px; margin: 10px 0; text-align: center; }
+.free-box strong { display: block; font-size: 1.05rem; color: var(--g); font-weight: 900; margin-bottom: 3px; }
+.free-box span { font-size: .8rem; color: var(--gray); }
+.alert { padding: 11px 14px; border-radius: 9px; font-size: .82rem; margin-bottom: 12px; display: none; }
+.alert.show { display: block; }
+.alert-success { background: #e8f8ef; color: #156b3a; border: 1px solid #b3dfc6; }
+.alert-error { background: #fdf0ee; color: #9b2111; border: 1px solid #f5c8c4; }
+.upload-box { border: 2px dashed var(--bdr); border-radius: 10px; padding: 18px; text-align: center; cursor: pointer; background: #fafcfa; transition: border .2s; }
+.upload-box:hover { border-color: var(--g); }
+.upload-box-label { font-size: .8rem; color: var(--gray); font-weight: 600; margin-bottom: 3px; }
+.upload-box-sub { font-size: .7rem; color: var(--gray); }
+
+/*  POD WARNING  */
+.pod-warning { background: linear-gradient(90deg, #fff3cd, #fff8e0); border: 1.5px solid #ffc107; border-radius: 9px; padding: 11px 13px; margin-bottom: 12px; display: flex; gap: 9px; align-items: flex-start; }
+.pod-warning-icon { font-weight: 700; color: #856404; flex-shrink: 0; font-size: .9rem; }
+.pod-warning-text { font-size: .77rem; color: #856404; line-height: 1.5; }
+
+/*  RATING STARS  */
+.star-rating { display: flex; gap: 5px; justify-content: center; margin: 12px 0; }
+.star-btn { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--bdr); transition: color .15s; }
+.star-btn.active { color: var(--gold); }
+
+/*  HOW IT WORKS  */
+.how-section { background: var(--dark); padding: 52px 16px; text-align: center; }
+.how-section .sec-title { color: #fff; }
+.how-sub { color: rgba(255,255,255,.5); margin-bottom: 32px; font-size: .86rem; }
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; max-width: 860px; margin: 0 auto; }
+.step-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 26px 18px; text-align: center; }
+.step-number { width: 46px; height: 46px; border-radius: 50%; background: var(--g); color: #fff; font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+.step-card h3 { color: var(--gold); font-size: .94rem; font-weight: 700; margin-bottom: 7px; }
+.step-card p { color: rgba(255,255,255,.58); font-size: .82rem; line-height: 1.55; }
+
+/*  ADMIN  */
+.admin-header { background: var(--red); padding: 24px 18px; color: #fff; }
+.admin-header h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; }
+.admin-header p { opacity: .82; font-size: .83rem; margin-top: 3px; }
+.admin-body { max-width: 900px; margin: 0 auto; padding: 18px; }
+.admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.admin-stat-card { background: #fff; border-radius: 12px; padding: 16px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+.admin-stat-card strong { display: block; font-size: 1.5rem; font-weight: 900; color: var(--red); font-family: 'Playfair Display', serif; }
+.admin-stat-card span { font-size: .72rem; color: var(--gray); margin-top: 3px; display: block; }
+.admin-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--bdr); margin-bottom: 18px; overflow-x: auto; }
+.admin-tab { padding: 10px 16px; font-size: .8rem; font-weight: 600; cursor: pointer; color: var(--gray); border-bottom: 2px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: all .2s; }
+.admin-tab.active { color: var(--red); border-bottom-color: var(--red); }
+.admin-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+.admin-table th { background: var(--dark); color: #fff; padding: 11px 13px; font-size: .75rem; font-weight: 600; text-align: left; }
+.admin-table td { padding: 11px 13px; font-size: .78rem; border-bottom: 1px solid var(--bdr); vertical-align: middle; }
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr.is-banned { background: #fdf0ee; }
+.admin-table tr.is-reported { background: #fff8e8; }
+.admin-btn { padding: 5px 10px; border-radius: 6px; font-size: .7rem; font-weight: 600; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; margin: 2px; }
+.admin-btn-ban { background: var(--red); color: #fff; }
+.admin-btn-unban { background: var(--gl); color: #fff; }
+.admin-btn-verify { background: var(--blue); color: #fff; }
+.admin-btn-delete { background: var(--red); color: #fff; }
+.admin-btn-sold { background: var(--gray); color: #fff; }
+.report-badge { font-size: .7rem; color: var(--red); font-weight: 600; }
+.export-box { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+.export-box h3 { font-weight: 700; font-size: .9rem; margin-bottom: 10px; }
+.export-box p { font-size: .82rem; color: var(--gray); margin-bottom: 16px; line-height: 1.55; }
+
+/*  DISCLAIMER  */
+.disclaimer-overlay { position: fixed; inset: 0; z-index: 5000; background: rgba(13,31,21,.95); display: none; align-items: center; justify-content: center; padding: 16px; }
+.disclaimer-overlay.show { display: flex; }
+.disclaimer-box { background: #fff; border-radius: 18px; max-width: 420px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 80px rgba(0,0,0,.4); }
+.disclaimer-header { background: var(--red); padding: 22px; color: #fff; text-align: center; border-radius: 18px 18px 0 0; }
+.disclaimer-header h2 { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 900; margin-bottom: 4px; }
+.disclaimer-body { padding: 18px 20px 24px; }
+.disc-point { display: flex; gap: 10px; margin-bottom: 13px; align-items: flex-start; }
+.disc-icon { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .64rem; font-weight: 700; margin-top: 1px; }
+.disc-icon.warn { background: #fff3cd; color: #856404; }
+.disc-icon.danger { background: #fdf0ee; color: var(--red); }
+.disc-icon.ok { background: #e8f8ef; color: var(--g); }
+.disc-text { font-size: .8rem; color: var(--dark); line-height: 1.55; }
+.agree-label { display: flex; align-items: flex-start; gap: 9px; margin: 14px 0; padding: 12px; background: var(--surf); border-radius: 9px; cursor: pointer; }
+.agree-label input { margin-top: 3px; width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; }
+.agree-label span { font-size: .8rem; color: var(--dark); line-height: 1.45; }
+
+/*  FOOTER  */
+footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,.07); padding: 26px 18px 80px; text-align: center; }
+footer p { color: rgba(255,255,255,.4); font-size: .78rem; }
+footer strong { color: var(--gold); }
+.admin-link { color: rgba(255,255,255,.2); font-size: .65rem; margin-top: 8px; display: inline-block; }
+
+/*  UTILITY  */
+.empty-state { text-align: center; padding: 48px 20px; color: var(--gray); }
+.empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 12px; opacity: .4; }
+.empty-state p { font-size: .88rem; }
+.loading-state { text-align: center; padding: 32px 20px; color: var(--gray); font-size: .84rem; }
+.toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 10px 22px; border-radius: 100px; font-size: .82rem; z-index: 9999; box-shadow: 0 6px 28px rgba(0,0,0,.28); display: none; white-space: nowrap; }
+.toast.show { display: block; }
+.toast.success { background: var(--g); }
+@media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } .chat-sidebar { width: 100%; } .chat-layout { flex-direction: column; height: auto; } .hero h1 { font-size: 1.9rem; } }
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://wdvrzfhufbksszpqxydx.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndkdnJ6Zmh1ZmJrc3N6cHF4eWR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkyNDA0OTMsImV4cCI6MjA5NDgxNjQ5M30.8eQTMlitVZ8s9XlN9yR8oQP2KnjwJ8h3VI7eatqLSkY';
+const ADMIN_PASSWORD = 'abraka2024owner';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+</script>
+<script>
+// ===== ABRAKA ONLINE MARKET - app.js =====
+
+//  STATE 
+let currentUser = null;
+let currentStarRating = 0;
+let currentServiceFilter = '';
+let activeConversationId = null;
+let storyQueue = [];
+let storyIndex = 0;
+let storyTimer = null;
+let notifInterval = null;
+
+// Temp image data
+let postImageB64 = '';
+let storyImageB64 = '';
+let profilePhotoB64 = '';
+let coverPhotoB64 = '';
+let profilePostImageB64 = '';
+
+// Service categories
+const SERVICE_CATS = ['Nail Services','Hair Making','Photography','Graphic Design','Makeup','Tailoring','Barbing','Catering','Other Services'];
+function isService(cat) { return SERVICE_CATS.includes(cat); }
+
+//  SESSION 
+function saveSession(user) {
+  localStorage.setItem('abk_user', JSON.stringify(user));
+  currentUser = user;
+}
+function loadSession() {
+  try { return JSON.parse(localStorage.getItem('abk_user')); } catch(e) { return null; }
+}
+function clearSession() {
+  localStorage.removeItem('abk_user');
+  currentUser = null;
+}
+
+//  UTILS 
+function showToast(msg, success) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (success ? ' success' : '');
+  setTimeout(() => { t.className = 'toast'; }, 3000);
+}
+
+function safeText(str) {
+  const d = document.createElement('div');
+  d.textContent = String(str || '');
+  return d.innerHTML;
+}
+
+function formatMoney(n) {
+  return 'N' + Number(n).toLocaleString('en-NG');
+}
+
+function getInitials(name) {
+  const parts = (name || '?').split(' ');
+  return (parts.length > 1 ? parts[0][0] + parts[1][0] : parts[0].substring(0, 2)).toUpperCase();
+}
+
+function formatTime(isoStr) {
+  try { return new Date(isoStr).toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit' }); } catch(e) { return ''; }
+}
+
+function formatDate(isoStr) {
+  try { return new Date(isoStr).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }); } catch(e) { return ''; }
+}
+
+function starsHTML(rating) {
+  let html = '';
+  for (let i = 1; i <= 5; i++) {
+    html += '<span style="color:' + (i <= Math.round(rating) ? 'var(--gold)' : 'var(--bdr)') + '">*</span>';
+  }
+  return html;
+}
+
+function hashPassword(pass) {
+  let h = 5381;
+  for (let i = 0; i < pass.length; i++) {
+    h = ((h << 5) + h) + pass.charCodeAt(i);
+    h = h & h;
+  }
+  return 'pw' + Math.abs(h).toString(36);
+}
+
+//  MODALS 
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function switchModals(close, open) { closeModal(close); openModal(open); }
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) overlay.classList.remove('show');
+    });
+  });
+});
+
+//  PAGES 
+function showPage(pageId, navIndex) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  document.querySelectorAll('.bni').forEach(b => b.classList.remove('active'));
+  document.getElementById('bn-' + navIndex).classList.add('active');
+  // Load page data
+  if (pageId === 'page-people') loadPeople();
+  if (pageId === 'page-chat') loadChat();
+  if (pageId === 'page-services') loadServices();
+  if (pageId === 'page-wishlist') loadWishlist();
+  if (pageId === 'page-profile') loadProfile();
+}
+
+//  DISCLAIMER 
+function showDisclaimer() {
+  if (!localStorage.getItem('abk_agreed')) {
+    document.getElementById('disclaimer').classList.add('show');
+  }
+}
+function agreeDisclaimer() {
+  localStorage.setItem('abk_agreed', '1');
+  document.getElementById('disclaimer').classList.remove('show');
+}
+
+//  REGISTER 
+async function register() {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim().toLowerCase();
+  const pass = document.getElementById('reg-pass').value;
+  const pass2 = document.getElementById('reg-pass2').value;
+  const type = document.getElementById('reg-type').value;
+  const errEl = document.getElementById('reg-error');
+  const okEl = document.getElementById('reg-success');
+  errEl.className = 'alert alert-error';
+  okEl.className = 'alert alert-success';
+
+  if (!name || !email || !pass || !pass2 || !type) {
+    errEl.textContent = 'Please fill in all fields.';
+    errEl.className = 'alert alert-error show'; return;
+  }
+  if (pass.length < 6) {
+    errEl.textContent = 'Password must be at least 6 characters.';
+    errEl.className = 'alert alert-error show'; return;
+  }
+  if (pass !== pass2) {
+    errEl.textContent = 'Passwords do not match.';
+    errEl.className = 'alert alert-error show'; return;
+  }
+  if (!email.includes('@')) {
+    errEl.textContent = 'Enter a valid email address.';
+    errEl.className = 'alert alert-error show'; return;
+  }
+
+  const { data: existing } = await sb.from('users').select('id').eq('email', email);
+  if (existing && existing.length > 0) {
+    errEl.textContent = 'This email is already registered.';
+    errEl.className = 'alert alert-error show'; return;
+  }
+
+  const { data, error } = await sb.from('users').insert([{
+    name, email, password: hashPassword(pass),
+    user_type: type, joined: formatDate(new Date().toISOString()),
+    friends: '[]', bio: '', photo: '', cover: '',
+    verified: false, banned: false
+  }]).select();
+
+  if (error) {
+    errEl.textContent = 'Error creating account. Please try again.';
+    errEl.className = 'alert alert-error show'; return;
+  }
+
+  okEl.textContent = 'Account created successfully! You can now login.';
+  okEl.className = 'alert alert-success show';
+  document.getElementById('reg-name').value = '';
+  document.getElementById('reg-email').value = '';
+  document.getElementById('reg-pass').value = '';
+  document.getElementById('reg-pass2').value = '';
+  document.getElementById('reg-type').value = '';
+  await updateStats();
+  setTimeout(() => switchModals('modal-register', 'modal-login'), 1600);
+}
+
+//  LOGIN 
+async function login() {
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const pass = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-error');
+  errEl.className = 'alert alert-error';
+
+  if (!email || !pass) {
+    errEl.textContent = 'Please enter your email and password.';
+    errEl.className = 'alert alert-error show'; return;
+  }
+
+  const { data, error } = await sb.from('users').select('*')
+    .eq('email', email).eq('password', hashPassword(pass));
+
+  if (error || !data || !data.length) {
+    errEl.textContent = 'Wrong email or password. Try again.';
+    errEl.className = 'alert alert-error show'; return;
+  }
+
+  const user = data[0];
+  if (user.banned) {
+    errEl.textContent = 'Your account has been banned. Call 08114844352.';
+    errEl.className = 'alert alert-error show'; return;
+  }
+
+  saveSession(user);
+  closeModal('modal-login');
+  afterLogin(user);
+  showToast('Welcome back ' + user.name.split(' ')[0] + '!', true);
+}
+
+//  AFTER LOGIN 
+function afterLogin(user) {
+  currentUser = user;
+  // nav already shown
+  document.getElementById('story-add-btn').style.display = 'flex';
+  document.getElementById('nav-right').innerHTML =
+    '<button class="btn btn-ghost" style="font-size:.72rem;padding:6px 11px;" onclick="openModal(\'modal-admin-login\')">Admin</button>' +
+    '<button class="btn btn-green" onclick="openModal(\'modal-post\')">+ Post</button>';
+  updateStats();
+  loadListings();
+  loadStories();
+  loadLeaderboard();
+  if (notifInterval) clearInterval(notifInterval);
+  notifInterval = setInterval(checkNotifications, 10000);
+  checkNotifications();
+}
+
+//  LOGOUT 
+function logout() {
+  clearSession();
+  if (notifInterval) clearInterval(notifInterval);
+  // nav stays shown
+  document.getElementById('story-add-btn').style.display = 'none';
+  document.getElementById('nav-right').innerHTML =
+    '<button class="btn btn-ghost" onclick="openModal(\'modal-login\')">Login</button>' +
+    '<button class="btn btn-gold" onclick="openModal(\'modal-register\')">Join Free</button>';
+  showPage('page-home', 0);
+  loadListings();
+  updateStats();
+}
+
+//  IMAGE HANDLERS 
+function handlePostImage(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 4 * 1024 * 1024) { showToast('Image too large. Max 4MB.'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    postImageB64 = e.target.result;
+    document.getElementById('post-img-thumb').src = postImageB64;
+    document.getElementById('post-img-preview').style.display = 'block';
+    document.getElementById('post-img-placeholder').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleStoryPhoto(input) {
+  const file = input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    storyImageB64 = e.target.result;
+    const prev = document.getElementById('story-photo-preview');
+    prev.src = storyImageB64; prev.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleEpPhoto(input) {
+  const file = input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    profilePhotoB64 = e.target.result;
+    const prev = document.getElementById('ep-photo-preview');
+    prev.src = profilePhotoB64; prev.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleEpCover(input) {
+  const file = input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => { coverPhotoB64 = e.target.result; };
+  reader.readAsDataURL(file);
+}
+
+function handleProfilePostPhoto(input) {
+  const file = input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    profilePostImageB64 = e.target.result;
+    document.getElementById('pp-preview').src = profilePostImageB64;
+    document.getElementById('profile-post-photo-preview').style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+//  POST LISTING 
+async function postListing() {
+  if (!currentUser) { showToast('Please login first.'); return; }
+  const title = document.getElementById('post-title').value.trim();
+  const category = document.getElementById('post-cat').value;
+  const condition = document.getElementById('post-cond').value;
+  const price = document.getElementById('post-price').value;
+  const oldPrice = document.getElementById('post-old-price').value;
+  const desc = document.getElementById('post-desc').value.trim();
+  const featured = document.getElementById('post-featured').value === 'true';
+  const errEl = document.getElementById('post-error');
+  errEl.className = 'alert alert-error';
+
+  if (!title || !category || !condition || !price || !desc) {
+    errEl.textContent = 'Please fill all required fields.';
+    errEl.className = 'alert alert-error show'; return;
+  }
+  if (isNaN(Number(price)) || Number(price) <= 0) {
+    errEl.textContent = 'Please enter a valid price.';
+    errEl.className = 'alert alert-error show'; return;
+  }
+
+  const { error } = await sb.from('listings').insert([{
+    seller_id: currentUser.id,
+    seller_name: currentUser.name,
+    title, category, condition,
+    price: Number(price),
+    old_price: oldPrice ? Number(oldPrice) : null,
+    description: desc,
+    image: postImageB64,
+    featured, sold: false,
+    date: formatDate(new Date().toISOString())
+  }]);
+
+  if (error) {
+    errEl.textContent = 'Error posting listing. Please try again.';
+    errEl.className = 'alert alert-error show'; return;
+  }
+
+  closeModal('modal-post');
+  // Reset form
+  ['post-title','post-price','post-old-price','post-desc'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('post-cat').value = '';
+  document.getElementById('post-cond').value = '';
+  document.getElementById('post-featured').value = 'false';
+  postImageB64 = '';
+  document.getElementById('post-img-preview').style.display = 'none';
+  document.getElementById('post-img-placeholder').style.display = 'block';
+  document.getElementById('post-img-file').value = '';
+
+  showToast('Listing published successfully!', true);
+  await updateStats();
+  await loadListings();
+  await loadLeaderboard();
+  if (currentUser) await loadProfile();
+}
+
+//  DELETE LISTING 
+async function deleteListing(id, event) {
+  event.stopPropagation();
+  if (!confirm('Are you sure you want to delete this listing?')) return;
+  await sb.from('listings').delete().eq('id', id);
+  showToast('Listing deleted.');
+  await loadListings();
+  await updateStats();
+  await loadLeaderboard();
+  if (currentUser) await loadProfile();
+}
+
+//  MARK AS SOLD 
+async function markAsSold(id, event) {
+  event.stopPropagation();
+  if (!confirm('Mark this listing as SOLD?')) return;
+  await sb.from('listings').update({ sold: true }).eq('id', id);
+  showToast('Marked as sold!', true);
+  await loadListings();
+  if (currentUser) await loadProfile();
+}
+
+//  WISHLIST 
+function getWishlist() { try { return JSON.parse(localStorage.getItem('abk_wish') || '[]'); } catch(e) { return []; } }
+function saveWishlist(list) { localStorage.setItem('abk_wish', JSON.stringify(list)); }
+
+function toggleWishlist(id, event) {
+  event.stopPropagation();
+  if (!currentUser) { openModal('modal-login'); return; }
+  const wish = getWishlist();
+  const idx = wish.indexOf(id);
+  if (idx > -1) { wish.splice(idx, 1); showToast('Removed from wishlist.'); }
+  else { wish.push(id); showToast('Saved to wishlist!', true); }
+  saveWishlist(wish);
+  loadListings();
+}
+
+//  BUILD CARD 
+function buildCard(listing, isMine) {
+  const wish = getWishlist();
+  const saved = wish.includes(listing.id);
+
+  let imgHTML = '';
+  if (listing.image) {
+    imgHTML = '<img src="' + listing.image + '" alt="" loading="lazy" onerror="this.parentElement.innerHTML=\'<div class=no-img>' + safeText(listing.category) + '</div>\'">';
+  } else {
+    imgHTML = '<div class="no-img">' + safeText(listing.category) + '</div>';
+  }
+
+  let topBadge = '';
+  if (listing.sold) topBadge = '<span class="badge-sold">SOLD</span>';
+  else if (listing.featured) topBadge = '<span class="badge-feat">Featured</span>';
+  else if (listing.condition === 'Brand New') topBadge = '<span class="badge-new">New</span>';
+
+  const oldPriceHTML = listing.old_price ? '<span class="old-price">' + formatMoney(listing.old_price) + '</span>' : '';
+
+  let actionsHTML = '';
+  if (isMine) {
+    actionsHTML = '<div class="card-actions">' +
+      '<button class="card-del-btn" onclick="deleteListing(' + listing.id + ', event)">Delete</button>' +
+      (!listing.sold ? '<button class="card-sold-btn" onclick="markAsSold(' + listing.id + ', event)">Mark Sold</button>' : '') +
+      '</div>';
+  }
+
+  const soldOverlay = listing.sold ? '<div class="card-sold-overlay"><span>SOLD</span></div>' : '';
+
+  return '<div class="card" style="' + (listing.sold ? 'opacity:.65;' : '') + '" onclick="viewDetail(' + listing.id + ')">' +
+    '<div class="card-img">' + imgHTML + '<span class="badge-cat">' + safeText(listing.category) + '</span>' +
+    topBadge + soldOverlay +
+    '<button class="wish-btn' + (saved ? ' saved' : '') + '" onclick="toggleWishlist(' + listing.id + ', event)">' +
+    (saved ? '[S]' : '[H]') + '</button></div>' +
+    '<div class="card-body">' +
+    '<div class="card-cond">' + safeText(listing.condition) + '</div>' +
+    '<div class="card-title">' + safeText(listing.title) + '</div>' +
+    '<div class="card-price">' + formatMoney(listing.price) + ' ' + oldPriceHTML + '</div>' +
+    '<div class="card-foot"><span class="seller-name"><span class="seller-dot"></span>' + safeText((listing.seller_name || '').split(' ')[0]) + '</span></div>' +
+    actionsHTML + '</div></div>';
+}
+
+//  LOAD LISTINGS 
+async function loadListings() {
+  const loadEl = document.getElementById('listings-loading');
+  const gridEl = document.getElementById('listings-grid');
+  const emptyEl = document.getElementById('listings-empty');
+  if (loadEl) loadEl.style.display = 'block';
+
+  const q = (document.getElementById('search-input') ? document.getElementById('search-input').value : '').toLowerCase();
+  const cat = document.getElementById('search-cat') ? document.getElementById('search-cat').value : '';
+
+  let query = sb.from('listings').select('*').order('created_at', { ascending: false });
+  if (cat) query = query.eq('category', cat);
+
+  const { data } = await query;
+  if (loadEl) loadEl.style.display = 'none';
+
+  let list = data || [];
+  if (q) list = list.filter(l => l.title.toLowerCase().includes(q) || l.description.toLowerCase().includes(q));
+
+  const featured = list.filter(l => l.featured && !l.sold);
+  const regular = list.filter(l => !l.featured);
+
+  // Featured strip
+  const featStrip = document.getElementById('featured-strip');
+  const featScroll = document.getElementById('featured-scroll');
+  if (featured.length > 0 && featScroll) {
+    featStrip.style.display = 'block';
+    featScroll.innerHTML = featured.map(l => {
+      const img = l.image ? '<img src="' + l.image + '" style="width:100%;height:100%;object-fit:cover;">' : safeText(l.category);
+      return '<div class="feat-card" onclick="viewDetail(' + l.id + ')">' +
+        '<div class="feat-card-img">' + img + '</div>' +
+        '<div class="feat-card-body"><div class="feat-card-title">' + safeText(l.title) + '</div>' +
+        '<div class="feat-card-price">' + formatMoney(l.price) + '</div></div></div>';
+    }).join('');
+  } else if (featStrip) {
+    featStrip.style.display = 'none';
+  }
+
+  if (!regular.length) {
+    if (gridEl) gridEl.innerHTML = '';
+    if (emptyEl) emptyEl.style.display = 'block';
+  } else {
+    if (emptyEl) emptyEl.style.display = 'none';
+    if (gridEl) gridEl.innerHTML = regular.map(l => buildCard(l, false)).join('');
+  }
+}
+
+function filterListings() { loadListings(); }
+
+function setCategory(cat, el) {
+  document.getElementById('search-cat').value = cat;
+  document.querySelectorAll('.cats .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  loadListings();
+}
+
+//  LOAD SERVICES 
+async function loadServices(filterCat) {
+  const loadEl = document.getElementById('srv-loading');
+  const gridEl = document.getElementById('srv-grid');
+  const emptyEl = document.getElementById('srv-empty');
+  if (loadEl) loadEl.style.display = 'block';
+
+  let query = sb.from('listings').select('*').in('category', SERVICE_CATS).order('created_at', { ascending: false });
+  if (filterCat) query = sb.from('listings').select('*').eq('category', filterCat).order('created_at', { ascending: false });
+
+  const { data: all } = await sb.from('listings').select('*').in('category', SERVICE_CATS);
+  const { data: filtered } = await query;
+  if (loadEl) loadEl.style.display = 'none';
+
+  const allList = all || [];
+  const filteredList = filtered || [];
+
+  // Update counts
+  const countMap = {
+    'Nail Services': 'nail', 'Hair Making': 'hair', 'Photography': 'photo',
+    'Graphic Design': 'gfx', 'Makeup': 'mkp', 'Tailoring': 'tai',
+    'Barbing': 'bar', 'Catering': 'cat', 'Other Services': 'oth'
+  };
+  const allCountEl = document.getElementById('srv-count-all');
+  if (allCountEl) allCountEl.textContent = allList.length + ' listings';
+  Object.entries(countMap).forEach(([cat, key]) => {
+    const el = document.getElementById('srv-count-' + key);
+    if (el) el.textContent = allList.filter(l => l.category === cat).length + ' listings';
+  });
+
+  if (!filteredList.length) {
+    if (gridEl) gridEl.innerHTML = '';
+    if (emptyEl) emptyEl.style.display = 'block';
+  } else {
+    if (emptyEl) emptyEl.style.display = 'none';
+    if (gridEl) gridEl.innerHTML = filteredList.map(l => buildCard(l, false)).join('');
+  }
+}
+
+function filterServices(cat, el) {
+  currentServiceFilter = cat;
+  document.querySelectorAll('.srv-cat').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  loadServices(cat);
+}
+
+//  WISHLIST PAGE 
+async function loadWishlist() {
+  const wish = getWishlist();
+  const gridEl = document.getElementById('wishlist-grid');
+  const emptyEl = document.getElementById('wishlist-empty');
+  if (!wish.length) {
+    if (gridEl) gridEl.innerHTML = '';
+    if (emptyEl) emptyEl.style.display = 'block'; return;
+  }
+  const { data } = await sb.from('listings').select('*').in('id', wish);
+  const list = data || [];
+  if (!list.length) {
+    if (gridEl) gridEl.innerHTML = '';
+    if (emptyEl) emptyEl.style.display = 'block';
+  } else {
+    if (emptyEl) emptyEl.style.display = 'none';
+    if (gridEl) gridEl.innerHTML = list.map(l => buildCard(l, false)).join('');
+  }
+}
+
+//  VIEW DETAIL 
+async function viewDetail(id) {
+  const { data } = await sb.from('listings').select('*').eq('id', id);
+  if (!data || !data.length) return;
+  const l = data[0];
+
+  const { data: ratings } = await sb.from('ratings').select('*, users(name, photo)').eq('seller_id', l.seller_id);
+  const revs = ratings || [];
+  const avg = revs.length ? revs.reduce((a, b) => a + b.stars, 0) / revs.length : 0;
+
+  document.getElementById('detail-title').textContent = l.title;
+
+  const imgHTML = l.image
+    ? '<img style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:12px;" src="' + l.image + '" onerror="this.style.display=\'none\'">'
+    : '<div style="width:100%;height:90px;background:var(--bdr);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:.8rem;color:var(--gray);">' + safeText(l.category) + '</div>';
+
+  const soldBanner = l.sold
+    ? '<div style="background:var(--red);color:#fff;padding:9px;border-radius:8px;text-align:center;font-weight:700;font-size:.88rem;margin-bottom:12px;letter-spacing:1px;">SOLD - This item is no longer available</div>'
+    : '';
+
+  const oldPriceHTML = l.old_price ? ' <span style="font-size:.9rem;color:var(--gray);text-decoration:line-through;">' + formatMoney(l.old_price) + '</span>' : '';
+
+  let chatBtn = '';
+  let rateBtn = '';
+  let reportBtn = '';
+
+  if (currentUser && currentUser.id !== l.seller_id) {
+    chatBtn = '<button style="background:var(--gl);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:600;font-size:.78rem;cursor:pointer;" onclick="startChat(' + l.seller_id + ',\'' + safeText(l.seller_name) + '\');closeModal(\'modal-detail\')">Chat Seller</button>';
+    rateBtn = '<button style="background:var(--surf);border:1.5px solid var(--bdr);color:var(--dark);padding:8px 14px;border-radius:8px;font-weight:600;font-size:.78rem;cursor:pointer;" onclick="openRatingModal(' + l.seller_id + ');closeModal(\'modal-detail\')">Rate Seller</button>';
+    reportBtn = '<button style="background:none;border:none;color:var(--red);font-size:.72rem;font-weight:600;cursor:pointer;text-decoration:underline;" onclick="openReportModal(' + l.seller_id + ',\'' + safeText(l.seller_name) + '\');closeModal(\'modal-detail\')">Report this seller</button>';
+  } else if (!currentUser) {
+    chatBtn = '<button style="background:var(--gl);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:600;font-size:.78rem;cursor:pointer;" onclick="closeModal(\'modal-detail\');openModal(\'modal-login\')">Login to Chat</button>';
+  }
+
+  let reviewsHTML = '';
+  if (revs.length) {
+    reviewsHTML = '<div style="margin-top:14px;"><div style="font-weight:700;font-size:.84rem;margin-bottom:8px;">Reviews (' + revs.length + ')</div>' +
+      revs.slice(0, 3).map(rv => {
+        const uName = rv.users ? rv.users.name : 'User';
+        return '<div style="padding:10px 0;border-bottom:1px solid var(--bdr);">' +
+          '<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">' +
+          '<div style="width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;">' + getInitials(uName) + '</div>' +
+          '<div><div style="font-size:.8rem;font-weight:700;">' + safeText(uName) + '</div><div style="font-size:.72rem;color:var(--gold);">' + starsHTML(rv.stars) + '</div></div></div>' +
+          '<div style="font-size:.78rem;color:var(--gray);">' + safeText(rv.review) + '</div></div>';
+      }).join('') + '</div>';
+  }
+
+  document.getElementById('detail-body').innerHTML =
+    '<div class="pod-warning"><div class="pod-warning-icon">!</div><div class="pod-warning-text"><strong>Safety Warning:</strong> Always use Payment on Delivery. Meet in a safe public place. Abraka Online Market does not handle payments.</div></div>' +
+    soldBanner + imgHTML +
+    '<div style="font-family:Playfair Display,serif;font-size:1.45rem;font-weight:900;color:var(--g);">' + formatMoney(l.price) + oldPriceHTML + '</div>' +
+    '<div style="font-size:.95rem;font-weight:600;color:var(--dark);margin:5px 0 8px;">' + safeText(l.title) + '</div>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px;">' +
+    '<span style="background:var(--surf);border:1px solid var(--bdr);font-size:.66rem;padding:2px 8px;border-radius:100px;color:var(--gray);">' + safeText(l.category) + '</span>' +
+    '<span style="background:var(--surf);border:1px solid var(--bdr);font-size:.66rem;padding:2px 8px;border-radius:100px;color:var(--gray);">' + safeText(l.condition) + '</span>' +
+    '<span style="background:var(--surf);border:1px solid var(--bdr);font-size:.66rem;padding:2px 8px;border-radius:100px;color:var(--gray);">' + safeText(l.date) + '</span>' +
+    '</div>' +
+    (avg > 0 ? '<div style="font-size:.78rem;margin-bottom:9px;">' + starsHTML(avg) + ' ' + avg.toFixed(1) + '/5 (' + revs.length + ' reviews)</div>' : '') +
+    '<div style="font-size:.82rem;color:var(--gray);line-height:1.6;margin-bottom:13px;">' + safeText(l.description).replace(/\n/g, '<br>') + '</div>' +
+    '<div style="background:var(--dark);border-radius:10px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;">' +
+    '<div><strong style="color:#fff;font-size:.85rem;display:block;">' + safeText(l.seller_name) + '</strong><span style="color:rgba(255,255,255,.5);font-size:.72rem;">Verified Member</span></div>' +
+    '<div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">' + chatBtn + rateBtn + reportBtn + '</div></div>' +
+    reviewsHTML;
+
+  openModal('modal-detail');
+}
+
+//  RATING 
+function openRatingModal(sellerId) {
+  document.getElementById('rate-seller-id').value = sellerId;
+  currentStarRating = 0;
+  document.querySelectorAll('.star-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('rate-review').value = '';
+  openModal('modal-rate');
+}
+
+function selectStar(n) {
+  currentStarRating = n;
+  document.querySelectorAll('.star-btn').forEach((b, i) => b.classList.toggle('active', i < n));
+}
+
+async function submitRating() {
+  if (!currentUser) { openModal('modal-login'); return; }
+  if (!currentStarRating) { showToast('Please select a star rating.'); return; }
+  const sellerId = Number(document.getElementById('rate-seller-id').value);
+  const review = document.getElementById('rate-review').value.trim();
+
+  const { data: existing } = await sb.from('ratings').select('id').eq('seller_id', sellerId).eq('buyer_id', currentUser.id);
+  if (existing && existing.length) {
+    await sb.from('ratings').update({ stars: currentStarRating, review }).eq('seller_id', sellerId).eq('buyer_id', currentUser.id);
+  } else {
+    await sb.from('ratings').insert([{ seller_id: sellerId, buyer_id: currentUser.id, stars: currentStarRating, review }]);
+  }
+  closeModal('modal-rate');
+  showToast('Rating submitted!', true);
+}
+
+//  REPORT 
+function openReportModal(userId, userName) {
+  if (!currentUser) { openModal('modal-login'); return; }
+  document.getElementById('report-user-id').value = userId;
+  document.getElementById('report-user-name').value = userName;
+  document.getElementById('report-reason').value = '';
+  document.getElementById('report-details').value = '';
+  document.getElementById('report-error').className = 'alert alert-error';
+  document.getElementById('report-success').className = 'alert alert-success';
+  openModal('modal-report');
+}
+
+async function submitReport() {
+  if (!currentUser) return;
+  const reportedId = Number(document.getElementById('report-user-id').value);
+  const reason = document.getElementById('report-reason').value;
+  const details = document.getElementById('report-details').value.trim();
+  const errEl = document.getElementById('report-error');
+  const okEl = document.getElementById('report-success');
+  errEl.className = 'alert alert-error';
+
+  if (!reason || !details) {
+    errEl.textContent = 'Please fill in all fields.';
+    errEl.className = 'alert alert-error show'; return;
+  }
+
+  await sb.from('reports').insert([{ reporter_id: currentUser.id, reported_id: reportedId, reason, details }]);
+  okEl.textContent = 'Report submitted. Admin will review and take action.';
+  okEl.className = 'alert alert-success show';
+  setTimeout(() => closeModal('modal-report'), 2200);
+}
+
+//  PROFILE 
+async function loadProfile() {
+  if (!currentUser) {
+    document.getElementById('profile-no-login').style.display = 'block';
+    document.getElementById('profile-app').style.display = 'none'; return;
+  }
+  document.getElementById('profile-no-login').style.display = 'none';
+  document.getElementById('profile-app').style.display = 'block';
+
+  const { data: uArr } = await sb.from('users').select('*').eq('id', currentUser.id);
+  const user = uArr && uArr.length ? uArr[0] : currentUser;
+
+  // Avatar
+  if (user.photo) {
+    document.getElementById('profile-avatar-wrap').innerHTML = '<img src="' + user.photo + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+  } else {
+    document.getElementById('profile-avatar-text').textContent = getInitials(user.name);
+  }
+
+  // Cover
+  if (user.cover) {
+    document.getElementById('profile-cover').style.background = 'none';
+    document.getElementById('profile-cover-img').innerHTML = '<img src="' + user.cover + '" style="width:100%;height:100%;object-fit:cover;">';
+  }
+
+  document.getElementById('profile-name').innerHTML = safeText(user.name) + (user.verified ? '<span class="verified-badge">Verified</span>' : '');
+  document.getElementById('profile-type').textContent = user.user_type || 'Member';
+  document.getElementById('profile-bio').textContent = user.bio || '';
+  document.getElementById('ep-name').value = user.name || '';
+  document.getElementById('ep-bio').value = user.bio || '';
+
+  // Stats
+  const { data: myListings } = await sb.from('listings').select('*').eq('seller_id', currentUser.id).order('created_at', { ascending: false });
+  const { data: myPosts } = await sb.from('posts').select('id').eq('user_id', currentUser.id);
+  const { data: myRatings } = await sb.from('ratings').select('stars').eq('seller_id', currentUser.id);
+  const friends = JSON.parse(user.friends || '[]');
+  const avg = myRatings && myRatings.length ? myRatings.reduce((a, b) => a + b.stars, 0) / myRatings.length : 0;
+
+  document.getElementById('pstat-listings').textContent = myListings ? myListings.length : 0;
+  document.getElementById('pstat-connections').textContent = friends.length;
+  document.getElementById('pstat-posts').textContent = myPosts ? myPosts.length : 0;
+  document.getElementById('pstat-rating').textContent = avg > 0 ? avg.toFixed(1) + '/5' : '-';
+  document.getElementById('profile-rating').innerHTML = avg > 0 ? ('Rating: ' + starsHTML(avg) + ' ' + avg.toFixed(1) + '/5') : '';
+
+  // My listings
+  const myGrid = document.getElementById('my-listings-grid');
+  const myEmpty = document.getElementById('my-listings-empty');
+  if (!myListings || !myListings.length) {
+    if (myGrid) myGrid.innerHTML = '';
+    if (myEmpty) myEmpty.style.display = 'block';
+  } else {
+    if (myEmpty) myEmpty.style.display = 'none';
+    if (myGrid) myGrid.innerHTML = myListings.map(l => buildCard(l, true)).join('');
+  }
+
+  // Feed
+  await loadProfileFeed(currentUser.id);
+}
+
+async function saveProfile() {
+  if (!currentUser) return;
+  const name = document.getElementById('ep-name').value.trim();
+  const bio = document.getElementById('ep-bio').value.trim();
+  if (!name) { showToast('Name cannot be empty.'); return; }
+
+  const updates = { name, bio };
+  if (profilePhotoB64) updates.photo = profilePhotoB64;
+  if (coverPhotoB64) updates.cover = coverPhotoB64;
+
+  await sb.from('users').update(updates).eq('id', currentUser.id);
+  currentUser = { ...currentUser, ...updates };
+  saveSession(currentUser);
+  profilePhotoB64 = '';
+  coverPhotoB64 = '';
+  closeModal('modal-edit-profile');
+  showToast('Profile saved!', true);
+  await loadProfile();
+}
+
+//  PROFILE FEED 
+async function publishProfilePost() {
+  if (!currentUser) { openModal('modal-login'); return; }
+  const text = document.getElementById('profile-post-text').value.trim();
+  if (!text && !profilePostImageB64) { showToast('Write something or add a photo.'); return; }
+
+  await sb.from('posts').insert([{
+    user_id: currentUser.id,
+    user_name: currentUser.name,
+    text, image: profilePostImageB64, likes: '[]'
+  }]);
+
+  document.getElementById('profile-post-text').value = '';
+  profilePostImageB64 = '';
+  document.getElementById('profile-post-photo-preview').style.display = 'none';
+  document.getElementById('profile-post-photo').value = '';
+  showToast('Posted!', true);
+  await loadProfile();
+}
+
+async function togglePostLike(postId) {
+  if (!currentUser) { openModal('modal-login'); return; }
+  const { data } = await sb.from('posts').select('likes').eq('id', postId);
+  if (!data || !data.length) return;
+  let likes = JSON.parse(data[0].likes || '[]');
+  const idx = likes.indexOf(currentUser.id);
+  if (idx > -1) likes.splice(idx, 1); else likes.push(currentUser.id);
+  await sb.from('posts').update({ likes: JSON.stringify(likes) }).eq('id', postId);
+  await loadProfileFeed(currentUser.id);
+}
+
+async function loadProfileFeed(userId) {
+  const { data: posts } = await sb.from('posts').select('*').eq('user_id', userId).order('created_at', { ascending: false });
+  const feedEl = document.getElementById('profile-feed');
+  if (!feedEl) return;
+  if (!posts || !posts.length) { feedEl.innerHTML = ''; return; }
+
+  const { data: uArr } = await sb.from('users').select('name, photo').eq('id', userId);
+  const user = uArr && uArr.length ? uArr[0] : { name: 'User', photo: '' };
+
+  feedEl.innerHTML = posts.map(p => {
+    const liked = currentUser && JSON.parse(p.likes || '[]').includes(currentUser.id);
+    const avHTML = user.photo
+      ? '<img src="' + user.photo + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">'
+      : getInitials(user.name);
+    return '<div class="feed-post">' +
+      '<div class="feed-post-header"><div class="feed-av">' + avHTML + '</div>' +
+      '<div><div class="feed-post-name">' + safeText(user.name) + '</div>' +
+      '<div class="feed-post-time">' + formatDate(p.created_at) + '</div></div></div>' +
+      (p.text ? '<div class="feed-post-text">' + safeText(p.text).replace(/\n/g, '<br>') + '</div>' : '') +
+      (p.image ? '<img class="feed-post-img" src="' + p.image + '" loading="lazy">' : '') +
+      '<div class="feed-post-actions">' +
+      '<button class="feed-action-btn' + (liked ? ' liked' : '') + '" onclick="togglePostLike(' + p.id + ')">Like (' + JSON.parse(p.likes || '[]').length + ')</button>' +
+      '</div></div>';
+  }).join('');
+}
+
+//  PEOPLE 
+function showPeopleTab(tab, el) {
+  document.querySelectorAll('#page-people .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('ptab-members').style.display = tab === 'members' ? 'block' : 'none';
+  document.getElementById('ptab-requests').style.display = tab === 'requests' ? 'block' : 'none';
+  if (tab === 'requests') loadRequests();
+}
+
+async function loadPeople() {
+  const loadEl = document.getElementById('people-loading');
+  const gridEl = document.getElementById('people-grid');
+  const emptyEl = document.getElementById('people-empty');
+  if (loadEl) loadEl.style.display = 'block';
+
+  const { data } = await sb.from('users').select('*').eq('banned', false).order('created_at', { ascending: false });
+  if (loadEl) loadEl.style.display = 'none';
+
+  const others = (data || []).filter(u => !currentUser || u.id !== currentUser.id);
+  if (!others.length) {
+    if (gridEl) gridEl.innerHTML = '';
+    if (emptyEl) emptyEl.style.display = 'block'; return;
+  }
+  if (emptyEl) emptyEl.style.display = 'none';
+
+  let myFriends = [];
+  let sentRequestIds = [];
+  if (currentUser) {
+    const { data: meArr } = await sb.from('users').select('friends').eq('id', currentUser.id);
+    myFriends = JSON.parse(meArr?.[0]?.friends || '[]');
+    const { data: sentReqs } = await sb.from('friend_requests').select('to_id').eq('from_id', currentUser.id).eq('status', 'pending');
+    sentRequestIds = (sentReqs || []).map(r => r.to_id);
+  }
+
+  if (gridEl) {
+    gridEl.innerHTML = others.map(u => {
+      const isFriend = myFriends.includes(u.id);
+      const sentReq = sentRequestIds.includes(u.id);
+      const avHTML = u.photo ? '<img src="' + u.photo + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">' : getInitials(u.name);
+
+      let addBtn = '';
+      if (!currentUser) addBtn = '<button class="pbt pbt-green" onclick="openModal(\'modal-login\')">Connect</button>';
+      else if (isFriend) addBtn = '<button class="pbt pbt-gray">Connected</button>';
+      else if (sentReq) addBtn = '<button class="pbt pbt-gray">Requested</button>';
+      else addBtn = '<button class="pbt pbt-green" onclick="sendFriendRequest(' + u.id + ')">Connect</button>';
+
+      const msgBtn = currentUser && isFriend ? '<button class="pbt pbt-outline" onclick="startChat(' + u.id + ',\'' + safeText(u.name) + '\')">Message</button>' : '';
+      const viewBtn = '<button class="pbt pbt-border" onclick="viewOtherProfile(' + u.id + ')">View</button>';
+
+      return '<div class="person-card">' +
+        '<div class="person-avatar">' + avHTML + '</div>' +
+        '<div class="person-name">' + safeText(u.name) + (u.verified ? '<span class="verified-badge">V</span>' : '') + '</div>' +
+        '<div class="person-type">' + safeText(u.user_type || 'Member') + '</div>' +
+        '<div class="person-btns">' + viewBtn + addBtn + msgBtn + '</div></div>';
+    }).join('');
+  }
+}
+
+async function viewOtherProfile(userId) {
+  const { data: uArr } = await sb.from('users').select('*').eq('id', userId);
+  if (!uArr || !uArr.length) return;
+  const u = uArr[0];
+
+  const { data: listings } = await sb.from('listings').select('*').eq('seller_id', userId).limit(4);
+  const { data: posts } = await sb.from('posts').select('id').eq('user_id', userId);
+  const { data: rats } = await sb.from('ratings').select('stars').eq('seller_id', userId);
+  const avg = rats && rats.length ? rats.reduce((a, b) => a + b.stars, 0) / rats.length : 0;
+
+  let myFriends = [];
+  let sentReq = false;
+  if (currentUser) {
+    const { data: meArr } = await sb.from('users').select('friends').eq('id', currentUser.id);
+    myFriends = JSON.parse(meArr?.[0]?.friends || '[]');
+    const { data: reqArr } = await sb.from('friend_requests').select('id').eq('from_id', currentUser.id).eq('to_id', userId).eq('status', 'pending');
+    sentReq = reqArr && reqArr.length > 0;
+  }
+  const isFriend = myFriends.includes(userId);
+
+  const avHTML = u.photo
+    ? '<img src="' + u.photo + '" style="width:60px;height:60px;border-radius:50%;object-fit:cover;">'
+    : '<div style="width:60px;height:60px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Playfair Display,serif;font-size:1.3rem;font-weight:900;">' + getInitials(u.name) + '</div>';
+
+  let connectBtn = '';
+  if (!currentUser) connectBtn = '<button class="btn btn-green" onclick="openModal(\'modal-login\')">Connect</button>';
+  else if (isFriend) connectBtn = '<button class="btn" style="background:#e8f5ee;color:var(--g);">Connected</button>';
+  else if (sentReq) connectBtn = '<button class="btn" style="background:#e8f5ee;color:var(--g);">Requested</button>';
+  else connectBtn = '<button class="btn btn-green" onclick="sendFriendRequest(' + userId + ')">Connect</button>';
+
+  const msgBtn = currentUser && isFriend
+    ? '<button class="btn btn-gold" onclick="startChat(' + userId + ',\'' + safeText(u.name) + '\');closeModal(\'modal-other-profile\')">Message</button>'
+    : '';
+
+  let listingsHTML = '';
+  if (listings && listings.length) {
+    listingsHTML = '<div style="font-weight:700;font-size:.84rem;margin-bottom:9px;">Listings</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+      listings.map(l =>
+        '<div onclick="closeModal(\'modal-other-profile\');viewDetail(' + l.id + ')" style="cursor:pointer;background:var(--surf);border-radius:8px;overflow:hidden;">' +
+        (l.image ? '<img src="' + l.image + '" style="width:100%;height:68px;object-fit:cover;">' : '<div style="height:52px;background:var(--bdr);display:flex;align-items:center;justify-content:center;font-size:.68rem;color:var(--gray);">' + safeText(l.category) + '</div>') +
+        '<div style="padding:5px 7px;"><div style="font-size:.74rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + safeText(l.title) + '</div>' +
+        '<div style="font-size:.78rem;font-weight:700;color:var(--g);font-family:Playfair Display,serif;">' + formatMoney(l.price) + '</div></div></div>'
+      ).join('') + '</div>';
+  }
+
+  document.getElementById('other-profile-title').textContent = u.name;
+  document.getElementById('other-profile-body').innerHTML =
+    '<div style="display:flex;gap:13px;align-items:center;margin-bottom:14px;">' + avHTML +
+    '<div><div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:900;">' + safeText(u.name) + (u.verified ? '<span class="verified-badge">V</span>' : '') + '</div>' +
+    '<div style="font-size:.78rem;color:var(--gray);">' + safeText(u.user_type || 'Member') + '</div>' +
+    (avg > 0 ? '<div style="font-size:.76rem;">' + starsHTML(avg) + ' ' + avg.toFixed(1) + '/5</div>' : '') + '</div></div>' +
+    (u.bio ? '<div style="font-size:.82rem;color:var(--dark);margin-bottom:12px;padding:10px;background:var(--surf);border-radius:8px;">' + safeText(u.bio) + '</div>' : '') +
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;">' +
+    '<div style="text-align:center;background:var(--surf);border-radius:8px;padding:10px;"><strong style="display:block;font-size:1rem;font-family:Playfair Display,serif;color:var(--g);">' + (listings ? listings.length : 0) + '</strong><span style="font-size:.66rem;color:var(--gray);">Listings</span></div>' +
+    '<div style="text-align:center;background:var(--surf);border-radius:8px;padding:10px;"><strong style="display:block;font-size:1rem;font-family:Playfair Display,serif;color:var(--g);">' + (posts ? posts.length : 0) + '</strong><span style="font-size:.66rem;color:var(--gray);">Posts</span></div>' +
+    '<div style="text-align:center;background:var(--surf);border-radius:8px;padding:10px;"><strong style="display:block;font-size:1rem;font-family:Playfair Display,serif;color:var(--g);">' + (avg > 0 ? avg.toFixed(1) : '-') + '</strong><span style="font-size:.66rem;color:var(--gray);">Rating</span></div>' +
+    '</div><div style="display:flex;gap:8px;margin-bottom:16px;">' + connectBtn + msgBtn + '</div>' + listingsHTML;
+
+  openModal('modal-other-profile');
+}
+
+async function loadRequests() {
+  if (!currentUser) {
+    document.getElementById('requests-list').innerHTML = '<div class="empty-state"><p>Login to see friend requests.</p></div>'; return;
+  }
+  const { data } = await sb.from('friend_requests')
+    .select('*, users!friend_requests_from_id_fkey(id, name, photo, user_type)')
+    .eq('to_id', currentUser.id).eq('status', 'pending');
+
+  const listEl = document.getElementById('requests-list');
+  const emptyEl = document.getElementById('requests-empty');
+
+  if (!data || !data.length) {
+    if (listEl) listEl.innerHTML = '';
+    if (emptyEl) emptyEl.style.display = 'block'; return;
+  }
+  if (emptyEl) emptyEl.style.display = 'none';
+
+  if (listEl) {
+    listEl.innerHTML = data.map(r => {
+      const sender = r.users || { name: 'Unknown', user_type: 'Member' };
+      const avHTML = sender.photo
+        ? '<img src="' + sender.photo + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">'
+        : getInitials(sender.name);
+      return '<div class="req-card">' +
+        '<div class="req-av">' + avHTML + '</div>' +
+        '<div class="req-info"><strong>' + safeText(sender.name) + '</strong><span>' + safeText(sender.user_type || 'Member') + '</span></div>' +
+        '<div class="req-btns">' +
+        '<button class="req-acc" onclick="acceptRequest(' + r.id + ', ' + r.from_id + ')">Accept</button>' +
+        '<button class="req-dec" onclick="declineRequest(' + r.id + ')">Decline</button>' +
+        '</div></div>';
+    }).join('');
+  }
+}
+
+async function sendFriendRequest(toId) {
+  if (!currentUser) { openModal('modal-login'); return; }
+  const { data: existing } = await sb.from('friend_requests').select('id').eq('from_id', currentUser.id).eq('to_id', toId);
+  if (existing && existing.length) { showToast('Request already sent.'); return; }
+  await sb.from('friend_requests').insert([{ from_id: currentUser.id, to_id: toId, status: 'pending' }]);
+  showToast('Connection request sent!', true);
+  await loadPeople();
+  await checkNotifications();
+}
+
+async function acceptRequest(reqId, fromId) {
+  if (!currentUser) return;
+  await sb.from('friend_requests').update({ status: 'accepted' }).eq('id', reqId);
+  const { data: meArr } = await sb.from('users').select('friends').eq('id', currentUser.id);
+  const { data: themArr } = await sb.from('users').select('friends').eq('id', fromId);
+  const myFriends = JSON.parse(meArr?.[0]?.friends || '[]');
+  const theirFriends = JSON.parse(themArr?.[0]?.friends || '[]');
+  if (!myFriends.includes(fromId)) myFriends.push(fromId);
+  if (!theirFriends.includes(currentUser.id)) theirFriends.push(currentUser.id);
+  await sb.from('users').update({ friends: JSON.stringify(myFriends) }).eq('id', currentUser.id);
+  await sb.from('users').update({ friends: JSON.stringify(theirFriends) }).eq('id', fromId);
+  currentUser = { ...currentUser, friends: JSON.stringify(myFriends) };
+  saveSession(currentUser);
+  showToast('Connection accepted!', true);
+  await loadRequests();
+  await loadPeople();
+  await checkNotifications();
+}
+
+async function declineRequest(reqId) {
+  await sb.from('friend_requests').delete().eq('id', reqId);
+  await loadRequests();
+  await checkNotifications();
+}
+
+//  CHAT 
+async function startChat(userId, userName) {
+  if (!currentUser) { openModal('modal-login'); return; }
+  activeConversationId = userId;
+  showPage('page-chat', 3);
+  setTimeout(() => openConversation(userId, userName), 200);
+}
+
+async function loadChat() {
+  if (!currentUser) {
+    document.getElementById('chat-no-login').style.display = 'block';
+    document.getElementById('chat-app').style.display = 'none'; return;
+  }
+  document.getElementById('chat-no-login').style.display = 'none';
+  document.getElementById('chat-app').style.display = 'block';
+
+  const { data: uArr } = await sb.from('users').select('friends').eq('id', currentUser.id);
+  const friends = JSON.parse(uArr?.[0]?.friends || '[]');
+  const chatListEl = document.getElementById('chat-list');
+
+  if (!friends.length) {
+    if (chatListEl) chatListEl.innerHTML = '<div class="empty-state" style="padding:20px;font-size:.8rem;">No connections yet.<br>Go to People tab to connect with others.</div>';
+    return;
+  }
+
+  const { data: friendsData } = await sb.from('users').select('id, name, photo').in('id', friends);
+  if (chatListEl && friendsData) {
+    chatListEl.innerHTML = friendsData.map(fr => {
+      const avHTML = fr.photo ? '<img src="' + fr.photo + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">' : getInitials(fr.name);
+      return '<div class="chat-item" id="chat-item-' + fr.id + '" onclick="openConversation(' + fr.id + ',\'' + safeText(fr.name) + '\')">' +
+        '<div class="chat-item-av">' + avHTML + '</div>' +
+        '<div class="chat-item-info"><div class="chat-item-name">' + safeText(fr.name) + '</div>' +
+        '<div class="chat-item-preview">Tap to chat</div></div></div>';
+    }).join('');
+  }
+
+  if (activeConversationId) {
+    const target = (friendsData || []).find(u => u.id === activeConversationId);
+    if (target) { await openConversation(activeConversationId, target.name); activeConversationId = null; }
+  }
+}
+
+async function openConversation(friendId, friendName) {
+  if (!currentUser) return;
+  // Mark messages as read
+  await sb.from('messages').update({ read: true }).eq('receiver_id', currentUser.id).eq('sender_id', friendId);
+
+  document.querySelectorAll('.chat-item').forEach(el => el.classList.remove('active'));
+  const itemEl = document.getElementById('chat-item-' + friendId);
+  if (itemEl) itemEl.classList.add('active');
+
+  const { data: msgs } = await sb.from('messages').select('*')
+    .or('and(sender_id.eq.' + currentUser.id + ',receiver_id.eq.' + friendId + '),and(sender_id.eq.' + friendId + ',receiver_id.eq.' + currentUser.id + ')')
+    .order('created_at', { ascending: true });
+
+  const { data: fArr } = await sb.from('users').select('name, photo').eq('id', friendId);
+  const fUser = fArr?.[0] || { name: friendName, photo: '' };
+  const fAvHTML = fUser.photo ? '<img src="' + fUser.photo + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">' : getInitials(friendName);
+
+  const mainEl = document.getElementById('chat-main');
+  mainEl.innerHTML =
+    '<div class="chat-top">' +
+    '<div class="chat-top-av">' + fAvHTML + '</div>' +
+    '<div><div class="chat-top-name">' + safeText(friendName) + '</div>' +
+    '<div class="chat-top-status">Active on Abraka Market</div></div></div>' +
+    '<div class="chat-messages" id="chat-messages">' +
+    ((!msgs || !msgs.length) ? '<div style="text-align:center;color:var(--gray);font-size:.8rem;padding:20px;">Say hello to ' + safeText(friendName) + '!</div>' : '') +
+    (msgs || []).map(m => {
+      const mine = m.sender_id === currentUser.id;
+      return '<div style="display:flex;flex-direction:column;align-items:' + (mine ? 'flex-end' : 'flex-start') + '">' +
+        '<div class="msg-bubble ' + (mine ? 'mine' : 'theirs') + '">' + safeText(m.message) +
+        '<div class="msg-time">' + formatTime(m.created_at) + '</div></div></div>';
+    }).join('') +
+    '</div>' +
+    '<div class="chat-input-area">' +
+    '<input class="chat-input" type="text" id="chat-input-' + friendId + '" placeholder="Type a message..." onkeydown="if(event.key===\'Enter\')sendMessage(' + friendId + ')"/>' +
+    '<button class="chat-send-btn" onclick="sendMessage(' + friendId + ')">></button></div>';
+
+  const msgsEl = document.getElementById('chat-messages');
+  if (msgsEl) msgsEl.scrollTop = msgsEl.scrollHeight;
+  await checkNotifications();
+}
+
+async function sendMessage(friendId) {
+  if (!currentUser) return;
+  const inputEl = document.getElementById('chat-input-' + friendId);
+  if (!inputEl) return;
+  const text = inputEl.value.trim();
+  if (!text) return;
+  await sb.from('messages').insert([{ sender_id: currentUser.id, receiver_id: friendId, message: text, read: false }]);
+  inputEl.value = '';
+  const { data: fArr } = await sb.from('users').select('name').eq('id', friendId);
+  await openConversation(friendId, fArr?.[0]?.name || 'User');
+}
+
+//  STORIES 
+async function loadStories() {
+  const oneDayAgo = new Date(Date.now() - 86400000).toISOString();
+  const { data } = await sb.from('stories').select('*, users(name, photo)').gte('created_at', oneDayAgo).order('created_at', { ascending: false });
+  const stories = data || [];
+
+  const wrapEl = document.getElementById('stories-wrap');
+  const addBtn = document.getElementById('story-add-btn');
+  wrapEl.innerHTML = '';
+  if (addBtn) wrapEl.appendChild(addBtn);
+
+  const grouped = {};
+  stories.forEach(s => {
+    if (!grouped[s.user_id]) grouped[s.user_id] = [];
+    grouped[s.user_id].push(s);
+  });
+
+  Object.keys(grouped).forEach(uid => {
+    const storyList = grouped[uid];
+    const u = storyList[0].users || { name: 'User', photo: '' };
+    const avHTML = u.photo ? '<img src="' + u.photo + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">' : getInitials(u.name);
+    const el = document.createElement('div');
+    el.className = 'story-item';
+    el.onclick = () => openStoryViewer(storyList);
+    el.innerHTML = '<div class="story-ring"><div class="story-avatar">' + avHTML + '</div></div><div class="story-name">' + safeText((u.name || '').split(' ')[0]) + '</div>';
+    wrapEl.appendChild(el);
+  });
+
+  const statEl = document.getElementById('stat-stories');
+  if (statEl) statEl.textContent = stories.length;
+}
+
+function openStoryViewer(stories) {
+  storyQueue = stories;
+  storyIndex = 0;
+  showStory();
+  document.getElementById('story-viewer').classList.add('show');
+}
+
+function showStory() {
+  if (storyIndex >= storyQueue.length) { closeStoryViewer(); return; }
+  const s = storyQueue[storyIndex];
+  const u = s.users || { name: 'User' };
+  document.getElementById('story-viewer-av').textContent = getInitials(u.name);
+  document.getElementById('story-viewer-name').textContent = u.name;
+
+  const contentEl = document.getElementById('story-viewer-content');
+  contentEl.innerHTML = s.image
+    ? '<img src="' + s.image + '" style="max-width:100%;max-height:70vh;border-radius:10px;">'
+    : '<div class="story-text-only">' + safeText(s.caption) + '</div>';
+  document.getElementById('story-viewer-caption').textContent = s.image ? (s.caption || '') : '';
+
+  const progEl = document.getElementById('story-progress');
+  progEl.innerHTML = storyQueue.map((x, i) => '<div class="story-prog-bar"><div class="story-prog-fill" id="spf-' + i + '"></div></div>').join('');
+  if (storyTimer) clearTimeout(storyTimer);
+  const fill = document.getElementById('spf-' + storyIndex);
+  if (fill) setTimeout(() => { fill.style.width = '100%'; }, 50);
+  storyTimer = setTimeout(() => { storyIndex++; showStory(); }, 5300);
+}
+
+function closeStoryViewer() {
+  document.getElementById('story-viewer').classList.remove('show');
+  if (storyTimer) clearTimeout(storyTimer);
+}
+
+async function publishStory() {
+  if (!currentUser) { openModal('modal-login'); return; }
+  const caption = document.getElementById('story-caption').value.trim();
+  if (!storyImageB64 && !caption) { showToast('Add an image or caption.'); return; }
+
+  await sb.from('stories').insert([{ user_id: currentUser.id, user_name: currentUser.name, image: storyImageB64, caption }]);
+  storyImageB64 = '';
+  document.getElementById('story-caption').value = '';
+  document.getElementById('story-photo-preview').style.display = 'none';
+  document.getElementById('story-photo').value = '';
+  closeModal('modal-story');
+  showToast('Story shared! Visible for 24 hours.', true);
+  await loadStories();
+  await updateStats();
+}
+
+//  LEADERBOARD 
+async function loadLeaderboard() {
+  const { data } = await sb.from('listings').select('seller_id, seller_name').eq('sold', false);
+  const listEl = document.getElementById('leader-list');
+  if (!listEl) return;
+  if (!data || !data.length) {
+    listEl.innerHTML = '<div class="empty-state" style="color:rgba(255,255,255,.4);"><p>No sellers yet. Be the first!</p></div>'; return;
+  }
+
+  const counts = {};
+  data.forEach(l => {
+    if (!counts[l.seller_id]) counts[l.seller_id] = { name: l.seller_name, count: 0 };
+    counts[l.seller_id].count++;
+  });
+
+  const sorted = Object.values(counts).sort((a, b) => b.count - a.count).slice(0, 5);
+  const medals = ['1st', '2nd', '3rd', '4th', '5th'];
+
+  listEl.innerHTML = sorted.map((s, i) => {
+    return '<div class="leader-item">' +
+      '<div class="leader-rank rank-' + (i + 1) + '">' + medals[i] + '</div>' +
+      '<div class="leader-av">' + getInitials(s.name) + '</div>' +
+      '<div class="leader-info"><strong>' + safeText(s.name) + '</strong><span>' + s.count + ' active listings</span></div>' +
+      '<span class="leader-badge">' + (i === 0 ? 'Top Seller' : i === 1 ? 'Runner Up' : 'Active') + '</span></div>';
+  }).join('');
+}
+
+//  STATS 
+async function updateStats() {
+  const { count: lCount } = await sb.from('listings').select('*', { count: 'exact', head: true });
+  const { count: uCount } = await sb.from('users').select('*', { count: 'exact', head: true });
+  const oneDayAgo = new Date(Date.now() - 86400000).toISOString();
+  const { count: sCount } = await sb.from('stories').select('*', { count: 'exact', head: true }).gte('created_at', oneDayAgo);
+
+  const le = document.getElementById('stat-listings'); if (le) le.textContent = lCount || 0;
+  const me = document.getElementById('stat-members'); if (me) me.textContent = uCount || 0;
+  const se = document.getElementById('stat-stories'); if (se) se.textContent = sCount || 0;
+}
+
+//  NOTIFICATIONS 
+async function checkNotifications() {
+  if (!currentUser) return;
+  const { count: unread } = await sb.from('messages').select('*', { count: 'exact', head: true }).eq('receiver_id', currentUser.id).eq('read', false);
+  const { count: pending } = await sb.from('friend_requests').select('*', { count: 'exact', head: true }).eq('to_id', currentUser.id).eq('status', 'pending');
+
+  const chatDot = document.getElementById('dot-chat');
+  const reqDot = document.getElementById('dot-req');
+  if (chatDot) chatDot.className = 'notif-dot' + (unread > 0 ? ' show' : '');
+  if (reqDot) reqDot.className = 'notif-dot' + (pending > 0 ? ' show' : '');
+}
+
+//  ADMIN 
+function adminLogin() {
+  const pass = document.getElementById('admin-password').value;
+  const errEl = document.getElementById('admin-login-error');
+  errEl.className = 'alert alert-error';
+  if (pass === ADMIN_PASSWORD) {
+    document.getElementById('admin-password').value = '';
+    closeModal('modal-admin-login');
+    showAdminPage();
+  } else {
+    errEl.textContent = 'Wrong password. Try again.';
+    errEl.className = 'alert alert-error show';
+  }
+}
+
+async function showAdminPage() {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-admin').classList.add('active');
+  document.querySelectorAll('.bni').forEach(b => b.classList.remove('active'));
+  await loadAdminStats();
+  await loadAdminUsers();
+}
+
+function exitAdmin() { showPage('page-home', 0); }
+
+function showAdminTab(tabId, el) {
+  ['at-users','at-reports','at-listings','at-export'].forEach(id => {
+    document.getElementById(id).style.display = 'none';
+  });
+  document.getElementById(tabId).style.display = 'block';
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  if (tabId === 'at-users') loadAdminUsers();
+  if (tabId === 'at-reports') loadAdminReports();
+  if (tabId === 'at-listings') loadAdminListings();
+}
+
+async function loadAdminStats() {
+  const { count: u } = await sb.from('users').select('*', { count: 'exact', head: true });
+  const { count: l } = await sb.from('listings').select('*', { count: 'exact', head: true });
+  const { count: r } = await sb.from('reports').select('*', { count: 'exact', head: true });
+  const { count: b } = await sb.from('users').select('*', { count: 'exact', head: true }).eq('banned', true);
+  document.getElementById('a-stat-users').textContent = u || 0;
+  document.getElementById('a-stat-listings').textContent = l || 0;
+  document.getElementById('a-stat-reports').textContent = r || 0;
+  document.getElementById('a-stat-banned').textContent = b || 0;
+}
+
+async function loadAdminUsers() {
+  const loadEl = document.getElementById('admin-users-loading');
+  if (loadEl) loadEl.style.display = 'block';
+  const { data } = await sb.from('users').select('*').order('created_at', { ascending: false });
+  if (loadEl) loadEl.style.display = 'none';
+  const { data: reps } = await sb.from('reports').select('reported_id');
+  const repCounts = {};
+  (reps || []).forEach(r => { repCounts[r.reported_id] = (repCounts[r.reported_id] || 0) + 1; });
+
+  const tbl = document.getElementById('admin-users-table');
+  if (!tbl) return;
+  if (!data || !data.length) { tbl.innerHTML = '<div class="empty-state"><p>No users yet.</p></div>'; return; }
+
+  tbl.innerHTML = '<div style="overflow-x:auto;"><table class="admin-table"><thead><tr>' +
+    '<th>#</th><th>Name</th><th>Email</th><th>Type</th><th>Joined</th><th>Reports</th><th>Actions</th>' +
+    '</tr></thead><tbody>' +
+    data.map((u, i) => {
+      const rc = repCounts[u.id] || 0;
+      return '<tr class="' + (u.banned ? 'is-banned' : rc > 0 ? 'is-reported' : '') + '">' +
+        '<td>' + (i + 1) + '</td>' +
+        '<td><strong>' + safeText(u.name) + '</strong>' + (u.verified ? '<span class="verified-badge">V</span>' : '') + (u.banned ? '<div style="color:var(--red);font-size:.62rem;font-weight:700;">BANNED</div>' : '') + '</td>' +
+        '<td style="font-size:.72rem;">' + safeText(u.email) + '</td>' +
+        '<td style="font-size:.72rem;">' + safeText(u.user_type || '-') + '</td>' +
+        '<td style="font-size:.72rem;">' + safeText(u.joined || '-') + '</td>' +
+        '<td>' + (rc > 0 ? '<span class="report-badge">' + rc + ' reports</span>' : '-') + '</td>' +
+        '<td>' +
+        '<button class="admin-btn ' + (u.banned ? 'admin-btn-unban' : 'admin-btn-ban') + '" onclick="toggleBan(' + u.id + ', ' + u.banned + ')">' + (u.banned ? 'Unban' : 'Ban') + '</button>' +
+        '<button class="admin-btn admin-btn-verify" onclick="toggleVerify(' + u.id + ', ' + u.verified + ')">' + (u.verified ? 'Unverify' : 'Verify') + '</button>' +
+        '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+
+async function loadAdminReports() {
+  const { data } = await sb.from('reports')
+    .select('*, reporter:users!reports_reporter_id_fkey(name, email), reported:users!reports_reported_id_fkey(name, email)')
+    .order('created_at', { ascending: false });
+
+  const tbl = document.getElementById('admin-reports-table');
+  if (!tbl) return;
+  if (!data || !data.length) { tbl.innerHTML = '<div class="empty-state"><p>No reports yet.</p></div>'; return; }
+
+  tbl.innerHTML = '<div style="overflow-x:auto;"><table class="admin-table"><thead><tr>' +
+    '<th>Reporter</th><th>Reported User</th><th>Reason</th><th>Details</th><th>Date</th><th>Action</th>' +
+    '</tr></thead><tbody>' +
+    data.map(r =>
+      '<tr><td><strong style="font-size:.76rem;">' + safeText(r.reporter?.name || 'Unknown') + '</strong><br><span style="font-size:.68rem;color:var(--gray);">' + safeText(r.reporter?.email || '') + '</span></td>' +
+      '<td><strong style="font-size:.76rem;color:var(--red);">' + safeText(r.reported?.name || 'Unknown') + '</strong><br><span style="font-size:.68rem;">' + safeText(r.reported?.email || '') + '</span></td>' +
+      '<td style="font-size:.73rem;">' + safeText(r.reason) + '</td>' +
+      '<td style="font-size:.7rem;max-width:140px;">' + safeText(r.details) + '</td>' +
+      '<td style="font-size:.7rem;">' + formatDate(r.created_at) + '</td>' +
+      '<td><button class="admin-btn admin-btn-ban" onclick="toggleBan(' + r.reported_id + ', false)">Ban User</button></td></tr>'
+    ).join('') + '</tbody></table></div>';
+}
+
+async function loadAdminListings() {
+  const { data } = await sb.from('listings').select('*').order('created_at', { ascending: false });
+  const tbl = document.getElementById('admin-listings-table');
+  if (!tbl) return;
+  if (!data || !data.length) { tbl.innerHTML = '<div class="empty-state"><p>No listings yet.</p></div>'; return; }
+
+  tbl.innerHTML = '<div style="overflow-x:auto;"><table class="admin-table"><thead><tr>' +
+    '<th>Title</th><th>Seller</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th>' +
+    '</tr></thead><tbody>' +
+    data.map(l =>
+      '<tr><td style="font-size:.78rem;font-weight:600;">' + safeText(l.title) + '</td>' +
+      '<td style="font-size:.74rem;">' + safeText(l.seller_name) + '</td>' +
+      '<td style="font-size:.72rem;">' + safeText(l.category) + '</td>' +
+      '<td style="font-size:.76rem;font-weight:600;color:var(--g);">' + formatMoney(l.price) + '</td>' +
+      '<td style="font-size:.72rem;">' + (l.sold ? '<span style="color:var(--red);font-weight:600;">SOLD</span>' : 'Available') + '</td>' +
+      '<td style="white-space:nowrap;">' +
+      '<button class="admin-btn admin-btn-delete" onclick="adminDeleteListing(' + l.id + ')">Delete</button>' +
+      (!l.sold ? '<button class="admin-btn admin-btn-sold" onclick="adminMarkSold(' + l.id + ')">Mark Sold</button>' : '') +
+      '</td></tr>'
+    ).join('') + '</tbody></table></div>';
+}
+
+async function toggleBan(userId, isBanned) {
+  await sb.from('users').update({ banned: !isBanned }).eq('id', userId);
+  await loadAdminStats();
+  await loadAdminUsers();
+  showToast(!isBanned ? 'User banned successfully.' : 'User unbanned.', isBanned);
+}
+
+async function toggleVerify(userId, isVerified) {
+  await sb.from('users').update({ verified: !isVerified }).eq('id', userId);
+  await loadAdminUsers();
+  showToast(!isVerified ? 'User verified!' : 'Verification removed.', !isVerified);
+}
+
+async function adminDeleteListing(id) {
+  if (!confirm('Delete this listing permanently?')) return;
+  await sb.from('listings').delete().eq('id', id);
+  await loadAdminListings();
+  await loadAdminStats();
+  await updateStats();
+  await loadListings();
+  showToast('Listing deleted.');
+}
+
+async function adminMarkSold(id) {
+  await sb.from('listings').update({ sold: true }).eq('id', id);
+  await loadAdminListings();
+  showToast('Marked as sold!', true);
+}
+
+async function exportUsers() {
+  const { data } = await sb.from('users').select('*');
+  const { data: reps } = await sb.from('reports').select('reported_id');
+  const repCounts = {};
+  (reps || []).forEach(r => { repCounts[r.reported_id] = (repCounts[r.reported_id] || 0) + 1; });
+  const rows = ['Name,Email,User Type,Joined,Banned,Report Count'];
+  (data || []).forEach(u => {
+    rows.push('"' + u.name + '","' + u.email + '","' + (u.user_type || '') + '","' + (u.joined || '') + '",' + (u.banned ? 'YES' : 'NO') + ',' + (repCounts[u.id] || 0));
+  });
+  downloadCSV(rows.join('\n'), 'abraka_users.csv');
+}
+
+async function exportListings() {
+  const { data } = await sb.from('listings').select('*');
+  const rows = ['Title,Seller,Category,Price,Sold,Date'];
+  (data || []).forEach(l => {
+    rows.push('"' + l.title + '","' + l.seller_name + '","' + l.category + '",' + l.price + ',' + (l.sold ? 'YES' : 'NO') + ',' + l.date);
+  });
+  downloadCSV(rows.join('\n'), 'abraka_listings.csv');
+}
+
+function downloadCSV(csv, filename) {
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+//  INIT 
+window.addEventListener('DOMContentLoaded', async () => {
+  showDisclaimer();
+  await updateStats();
+  await loadListings();
+  await loadStories();
+  await loadLeaderboard();
+
+  const saved = loadSession();
+  if (saved) {
+    const { data } = await sb.from('users').select('*').eq('id', saved.id);
+    if (data && data.length && !data[0].banned) {
+      afterLogin(data[0]);
+    } else {
+      clearSession();
+    }
+  }
+});
+
+</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Abraka Market<small>Online Market</small></div>
+  <div class="nav-right" id="nav-right">
+    <button class="btn btn-ghost" onclick="openModal('modal-login')">Login</button>
+    <button class="btn btn-gold" onclick="openModal('modal-register')">Join Free</button>
+  </div>
+</nav>
+
+<!-- FREE BAR -->
+<div class="free-bar">Registration is 100% FREE! <span>Join Now</span></div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav" id="bottom-nav" style="display:flex!important;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#0d1f15;border-top:1px solid rgba(255,255,255,.1);">
+  <div class="bni active" id="bn-0" onclick="showPage('page-home', 0)">
+    <div class="bni-icon">Home</div><div>Market</div>
+  </div>
+  <div class="bni" id="bn-1" onclick="showPage('page-services', 1)">
+    <div class="bni-icon">Work</div><div>Services</div>
+  </div>
+  <div class="bni" id="bn-2" onclick="showPage('page-people', 2)">
+    <div class="bni-icon">People</div><div>People</div>
+    <div class="notif-dot" id="dot-req"></div>
+  </div>
+  <div class="bni" id="bn-3" onclick="showPage('page-chat', 3)">
+    <div class="bni-icon">Chat</div><div>Chat</div>
+    <div class="notif-dot" id="dot-chat"></div>
+  </div>
+  <div class="bni" id="bn-4" onclick="showPage('page-wishlist', 4)">
+    <div class="bni-icon">Saved</div><div>Wishlist</div>
+  </div>
+  <div class="bni" id="bn-5" onclick="showPage('page-profile', 5)">
+    <div class="bni-icon">Me</div><div>Profile</div>
+  </div>
+</nav>
+
+<!-- ===== PAGE: HOME ===== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge">Abraka No.1 Local Marketplace</div>
+    <h1>Buy and Sell in <em>Abraka</em><br>Without the Stress</h1>
+    <p>No more WhatsApp groups. Find items, handwork and services all in one trusted place.</p>
+    <div class="hero-btns">
+      <button class="btn btn-gold" style="padding:12px 24px;" onclick="openModal('modal-register')">Join Free Today</button>
+      <button class="btn btn-ghost" style="padding:12px 24px;" onclick="document.getElementById('listings-section').scrollIntoView({behavior:'smooth'})">Browse Market</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong id="stat-listings">0</strong><span>Listings</span></div>
+      <div class="hero-stat"><strong id="stat-members">0</strong><span>Members</span></div>
+      <div class="hero-stat"><strong id="stat-stories">0</strong><span>Stories Today</span></div>
+    </div>
+  </div>
+
+  <!-- STORIES -->
+  <div class="stories-wrap" id="stories-wrap">
+    <div class="story-add-btn" id="story-add-btn" onclick="openModal('modal-story')">
+      <div class="story-add-ring">+</div>
+      <div class="story-name">Your Story</div>
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="featured-strip" id="featured-strip" style="display:none;">
+    <div class="featured-label">Featured Listings</div>
+    <div class="featured-scroll" id="featured-scroll"></div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Search items, services..." oninput="filterListings()"/>
+      <select id="search-cat" onchange="filterListings()">
+        <option value="">All</option>
+        <option>Electronics</option><option>Fashion</option><option>Furniture</option>
+        <option>Vehicles</option><option>Food and Drinks</option><option>Beauty</option>
+        <option>Nail Services</option><option>Hair Making</option><option>Photography</option>
+        <option>Graphic Design</option><option>Catering</option><option>Tailoring</option>
+        <option>Barbing</option><option>Makeup</option><option>Other Services</option><option>Other</option>
+      </select>
+      <button onclick="filterListings()">Go</button>
+    </div>
+  </div>
+
+  <!-- CATEGORY CHIPS -->
+  <div class="cats">
+    <div class="chip active" onclick="setCategory('', this)">All</div>
+    <div class="chip" onclick="setCategory('Electronics', this)">Electronics</div>
+    <div class="chip" onclick="setCategory('Fashion', this)">Fashion</div>
+    <div class="chip" onclick="setCategory('Furniture', this)">Furniture</div>
+    <div class="chip" onclick="setCategory('Vehicles', this)">Vehicles</div>
+    <div class="chip" onclick="setCategory('Food and Drinks', this)">Food</div>
+    <div class="chip" onclick="setCategory('Nail Services', this)">Nails</div>
+    <div class="chip" onclick="setCategory('Hair Making', this)">Hair</div>
+    <div class="chip" onclick="setCategory('Photography', this)">Photography</div>
+    <div class="chip" onclick="setCategory('Graphic Design', this)">Graphics</div>
+    <div class="chip" onclick="setCategory('Makeup', this)">Makeup</div>
+    <div class="chip" onclick="setCategory('Barbing', this)">Barbing</div>
+  </div>
+
+  <!-- LISTINGS -->
+  <div class="section" id="listings-section">
+    <div class="sec-title">Latest Listings</div>
+    <div class="sec-sub">Real items posted by verified Abraka members</div>
+    <div class="loading-state" id="listings-loading">Loading listings...</div>
+    <div class="grid" id="listings-grid"></div>
+    <div class="empty-state" id="listings-empty" style="display:none;">
+      <div class="empty-icon">[  ]</div>
+      <p>No listings yet. Be the first to join and sell!</p>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div class="leaderboard">
+    <div class="sec-title">Top Sellers This Week</div>
+    <div class="leader-list" id="leader-list">
+      <div class="loading-state">Loading...</div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-section">
+    <div class="sec-title">How It Works</div>
+    <div class="how-sub">Simple. Fast. Trusted.</div>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-number">1</div><h3>Join Free</h3><p>Create your account. No payment needed at all.</p></div>
+      <div class="step-card"><div class="step-number">2</div><h3>Build Profile</h3><p>Set up your profile and post your items or services.</p></div>
+      <div class="step-card"><div class="step-number">3</div><h3>Chat In-App</h3><p>Message buyers and sellers right here. No WhatsApp.</p></div>
+      <div class="step-card"><div class="step-number">4</div><h3>Close the Deal</h3><p>Meet safely in public, exchange goods and money. Done!</p></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>2024 <strong>Abraka Online Market</strong> - Secure Local Marketplace</p>
+    <p style="margin-top:5px;">Customer Care: <strong>08114844352</strong></p>
+    <a class="admin-link" href="#" onclick="openModal('modal-admin-login');return false;">Admin Access</a>
+  </footer>
+</div>
+
+<!-- ===== PAGE: SERVICES ===== -->
+<div class="page" id="page-services">
+  <div class="services-hero">
+    <h2>Handwork and Services</h2>
+    <p>Find the best local talent in Abraka</p>
+  </div>
+  <div class="srv-cats" id="srv-cats">
+    <div class="srv-cat active" onclick="filterServices('', this)"><div class="srv-cat-icon">ALL</div><div class="srv-cat-name">All Services</div><div class="srv-cat-count" id="srv-count-all">0</div></div>
+    <div class="srv-cat" onclick="filterServices('Nail Services', this)"><div class="srv-cat-icon">NAI</div><div class="srv-cat-name">Nail Services</div><div class="srv-cat-count" id="srv-count-nail">0</div></div>
+    <div class="srv-cat" onclick="filterServices('Hair Making', this)"><div class="srv-cat-icon">HAI</div><div class="srv-cat-name">Hair Making</div><div class="srv-cat-count" id="srv-count-hair">0</div></div>
+    <div class="srv-cat" onclick="filterServices('Photography', this)"><div class="srv-cat-icon">PHO</div><div class="srv-cat-name">Photography</div><div class="srv-cat-count" id="srv-count-photo">0</div></div>
+    <div class="srv-cat" onclick="filterServices('Graphic Design', this)"><div class="srv-cat-icon">GFX</div><div class="srv-cat-name">Graphic Design</div><div class="srv-cat-count" id="srv-count-gfx">0</div></div>
+    <div class="srv-cat" onclick="filterServices('Makeup', this)"><div class="srv-cat-icon">MKP</div><div class="srv-cat-name">Makeup</div><div class="srv-cat-count" id="srv-count-mkp">0</div></div>
+    <div class="srv-cat" onclick="filterServices('Tailoring', this)"><div class="srv-cat-icon">TAI</div><div class="srv-cat-name">Tailoring</div><div class="srv-cat-count" id="srv-count-tai">0</div></div>
+    <div class="srv-cat" onclick="filterServices('Barbing', this)"><div class="srv-cat-icon">BAR</div><div class="srv-cat-name">Barbing</div><div class="srv-cat-count" id="srv-count-bar">0</div></div>
+    <div class="srv-cat" onclick="filterServices('Catering', this)"><div class="srv-cat-icon">CAT</div><div class="srv-cat-name">Catering</div><div class="srv-cat-count" id="srv-count-cat">0</div></div>
+    <div class="srv-cat" onclick="filterServices('Other Services', this)"><div class="srv-cat-icon">+</div><div class="srv-cat-name">Other</div><div class="srv-cat-count" id="srv-count-oth">0</div></div>
+  </div>
+  <div class="section">
+    <div class="loading-state" id="srv-loading">Loading...</div>
+    <div class="grid" id="srv-grid"></div>
+    <div class="empty-state" id="srv-empty" style="display:none;"><div class="empty-icon">[  ]</div><p>No services listed yet. Register and post your handwork!</p></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: PEOPLE ===== -->
+<div class="page" id="page-people">
+  <div style="background:var(--dark);padding:22px 18px;color:#fff;">
+    <div style="font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:900;margin-bottom:4px;">Abraka People</div>
+    <div style="color:rgba(255,255,255,.55);font-size:.82rem;">Connect with members in Abraka</div>
+  </div>
+  <div style="padding:14px 18px;max-width:880px;margin:0 auto;">
+    <div style="display:flex;gap:8px;margin-bottom:16px;">
+      <div class="chip active" id="ptab-members-btn" onclick="showPeopleTab('members', this)">All Members</div>
+      <div class="chip" id="ptab-requests-btn" onclick="showPeopleTab('requests', this)">Friend Requests</div>
+    </div>
+    <div id="ptab-members">
+      <div class="loading-state" id="people-loading">Loading members...</div>
+      <div class="people-grid" id="people-grid"></div>
+      <div class="empty-state" id="people-empty" style="display:none;"><p>No members yet. Invite friends to join!</p></div>
+    </div>
+    <div id="ptab-requests" style="display:none;">
+      <div id="requests-list"></div>
+      <div class="empty-state" id="requests-empty"><p>No pending friend requests.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: CHAT ===== -->
+<div class="page" id="page-chat">
+  <div id="chat-no-login" style="display:none;">
+    <div class="empty-state" style="padding-top:70px;">
+      <div class="empty-icon">[ ]</div>
+      <p>Login to access your messages.</p>
+      <button class="btn btn-green" style="margin-top:16px;" onclick="openModal('modal-login')">Login Now</button>
+    </div>
+  </div>
+  <div id="chat-app" style="padding:14px 14px 75px;">
+    <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;margin-bottom:13px;">Messages</div>
+    <div class="chat-layout">
+      <div class="chat-sidebar">
+        <div class="chat-sidebar-header">Conversations</div>
+        <div class="chat-list" id="chat-list">
+          <div class="empty-state" style="padding:20px;font-size:.8rem;">No conversations yet.<br>Connect with people first.</div>
+        </div>
+      </div>
+      <div class="chat-main" id="chat-main">
+        <div class="chat-empty-state"><p>Select a conversation to start chatting</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: WISHLIST ===== -->
+<div class="page" id="page-wishlist">
+  <div style="background:var(--dark);padding:22px 18px;color:#fff;">
+    <div style="font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:900;">Saved Items</div>
+    <div style="color:rgba(255,255,255,.55);font-size:.82rem;">Items you saved for later</div>
+  </div>
+  <div class="section">
+    <div class="grid" id="wishlist-grid"></div>
+    <div class="empty-state" id="wishlist-empty"><div class="empty-icon">[ ]</div><p>No saved items yet. Tap the heart on any listing to save it.</p></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: PROFILE ===== -->
+<div class="page" id="page-profile">
+  <div id="profile-no-login" style="display:none;">
+    <div class="empty-state" style="padding-top:70px;">
+      <p>Login to view your profile.</p>
+      <button class="btn btn-green" style="margin-top:16px;" onclick="openModal('modal-login')">Login Now</button>
+    </div>
+  </div>
+  <div id="profile-app">
+    <div class="profile-cover" id="profile-cover">
+      <div id="profile-cover-img"></div>
+    </div>
+    <div style="position:relative;">
+      <div class="profile-avatar-wrap" id="profile-avatar-wrap">
+        <div class="profile-avatar-text" id="profile-avatar-text">?</div>
+      </div>
+      <div style="position:absolute;right:18px;top:8px;display:flex;gap:7px;">
+        <button class="btn btn-ghost" style="font-size:.72rem;padding:6px 12px;" onclick="openModal('modal-edit-profile')">Edit Profile</button>
+        <button class="btn btn-red" style="font-size:.72rem;padding:6px 12px;" onclick="logout()">Logout</button>
+      </div>
+    </div>
+    <div class="profile-info">
+      <div class="profile-name" id="profile-name"></div>
+      <div class="profile-type" id="profile-type"></div>
+      <div class="profile-bio" id="profile-bio"></div>
+    </div>
+    <div class="profile-rating" id="profile-rating"></div>
+    <div class="profile-stats">
+      <div class="profile-stat"><strong id="pstat-listings">0</strong><span>Listings</span></div>
+      <div class="profile-stat"><strong id="pstat-connections">0</strong><span>Connections</span></div>
+      <div class="profile-stat"><strong id="pstat-posts">0</strong><span>Posts</span></div>
+      <div class="profile-stat"><strong id="pstat-rating">-</strong><span>Rating</span></div>
+    </div>
+    <div class="profile-actions">
+      <button class="btn btn-green" style="flex:1;" onclick="openModal('modal-post')">+ Post Item</button>
+      <button class="btn btn-gold" style="flex:1;" onclick="openModal('modal-story')">+ Add Story</button>
+    </div>
+    <div class="post-compose">
+      <h4>Post on your profile</h4>
+      <textarea class="post-textarea" id="profile-post-text" placeholder="Share something - new stock, updates, anything..."></textarea>
+      <div class="post-compose-actions">
+        <button class="post-photo-btn" onclick="document.getElementById('profile-post-photo').click()">Add Photo</button>
+        <input type="file" id="profile-post-photo" accept="image/*" style="display:none;" onchange="handleProfilePostPhoto(this)"/>
+        <div id="profile-post-photo-preview" style="display:none;"><img id="pp-preview" style="height:40px;border-radius:6px;"/></div>
+        <button class="btn btn-green" style="margin-left:auto;padding:7px 16px;font-size:.78rem;" onclick="publishProfilePost()">Post</button>
+      </div>
+    </div>
+    <div class="feed" id="profile-feed"></div>
+    <div style="padding:0 18px 16px;">
+      <div class="sec-title" style="margin-bottom:13px;">My Listings</div>
+      <div class="grid" id="my-listings-grid"></div>
+      <div class="empty-state" id="my-listings-empty"><p>No listings yet. Post your first item!</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: ADMIN ===== -->
+<div class="page" id="page-admin">
+  <div class="admin-header">
+    <h2>Admin Control Panel</h2>
+    <p>Abraka Online Market - Owner Access Only</p>
+  </div>
+  <div class="admin-body">
+    <div class="admin-stats">
+      <div class="admin-stat-card"><strong id="a-stat-users">0</strong><span>Total Users</span></div>
+      <div class="admin-stat-card"><strong id="a-stat-listings">0</strong><span>Listings</span></div>
+      <div class="admin-stat-card"><strong id="a-stat-reports">0</strong><span>Reports</span></div>
+      <div class="admin-stat-card"><strong id="a-stat-banned">0</strong><span>Banned</span></div>
+    </div>
+    <div class="admin-tabs">
+      <div class="admin-tab active" onclick="showAdminTab('at-users', this)">Users</div>
+      <div class="admin-tab" onclick="showAdminTab('at-reports', this)">Reports</div>
+      <div class="admin-tab" onclick="showAdminTab('at-listings', this)">Listings</div>
+      <div class="admin-tab" onclick="showAdminTab('at-export', this)">Export</div>
+    </div>
+    <div id="at-users"><div class="loading-state" id="admin-users-loading">Loading...</div><div id="admin-users-table"></div></div>
+    <div id="at-reports" style="display:none;"><div id="admin-reports-table"></div></div>
+    <div id="at-listings" style="display:none;"><div id="admin-listings-table"></div></div>
+    <div id="at-export" style="display:none;">
+      <div class="export-box">
+        <h3>Export Data for Police Report</h3>
+        <p>Download all registered user data as a spreadsheet file. This can be used as official evidence when reporting scammers to the police. The file contains names, emails, registration dates and report counts.</p>
+        <button class="btn btn-red" style="width:100%;margin-bottom:8px;padding:12px;" onclick="exportUsers()">Download User List (CSV)</button>
+        <button class="btn btn-green" style="width:100%;padding:12px;" onclick="exportListings()">Download All Listings (CSV)</button>
+      </div>
+    </div>
+    <div style="margin-top:18px;">
+      <button class="btn btn-red" style="width:100%;padding:11px;" onclick="exitAdmin()">Exit Admin Panel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- REGISTER -->
+<div class="overlay" id="modal-register">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Join Abraka Market</div>
+      <button class="modal-close" onclick="closeModal('modal-register')">X</button>
+    </div>
+    <div class="modal-body">
+      <div class="free-box"><strong>100% FREE to Join!</strong><span>No payment. No credit card. Just sign up.</span></div>
+      <div class="alert alert-error" id="reg-error"></div>
+      <div class="alert alert-success" id="reg-success"></div>
+      <div class="form-group"><label>Full Name *</label><input type="text" id="reg-name" placeholder="Your full name"/></div>
+      <div class="form-group"><label>Email Address *</label><input type="email" id="reg-email" placeholder="you@email.com"/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Password *</label><input type="password" id="reg-pass" placeholder="Min 6 characters"/></div>
+        <div class="form-group"><label>Confirm Password *</label><input type="password" id="reg-pass2" placeholder="Repeat password"/></div>
+      </div>
+      <div class="form-group"><label>I am a *</label>
+        <select id="reg-type"><option value="">Select...</option><option>Buyer</option><option>Seller</option><option>Both</option><option>Service Provider</option></select>
+      </div>
+      <button class="btn btn-green btn-full" onclick="register()">Create Free Account</button>
+      <p style="text-align:center;margin-top:12px;font-size:.78rem;color:var(--gray);">Already registered? <a href="#" style="color:var(--g);font-weight:600;" onclick="switchModals('modal-register','modal-login');return false;">Login here</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="overlay" id="modal-login">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Welcome Back</div>
+      <button class="modal-close" onclick="closeModal('modal-login')">X</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-sub">Login to your Abraka Market account.</p>
+      <div class="alert alert-error" id="login-error"></div>
+      <div class="form-group"><label>Email Address</label><input type="email" id="login-email" placeholder="you@email.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="login-pass" placeholder="Your password"/></div>
+      <button class="btn btn-green btn-full" onclick="login()">Login to Market</button>
+      <p style="text-align:center;margin-top:12px;font-size:.78rem;color:var(--gray);">New here? <a href="#" style="color:var(--g);font-weight:600;" onclick="switchModals('modal-login','modal-register');return false;">Join Free</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT PROFILE -->
+<div class="overlay" id="modal-edit-profile">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Edit Profile</div><button class="modal-close" onclick="closeModal('modal-edit-profile')">X</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Profile Photo</label>
+        <div class="upload-box" onclick="document.getElementById('ep-photo').click()"><div class="upload-box-label">Tap to upload photo</div><div class="upload-box-sub">JPG or PNG</div></div>
+        <input type="file" id="ep-photo" accept="image/*" style="display:none;" onchange="handleEpPhoto(this)"/>
+        <img id="ep-photo-preview" style="display:none;height:58px;border-radius:50%;margin-top:8px;"/>
+      </div>
+      <div class="form-group"><label>Display Name</label><input type="text" id="ep-name" placeholder="Your name"/></div>
+      <div class="form-group"><label>Bio</label><textarea id="ep-bio" placeholder="Tell people about yourself or your business..."></textarea></div>
+      <div class="form-group"><label>Cover Photo</label>
+        <div class="upload-box" onclick="document.getElementById('ep-cover').click()"><div class="upload-box-label">Upload cover photo</div></div>
+        <input type="file" id="ep-cover" accept="image/*" style="display:none;" onchange="handleEpCover(this)"/>
+      </div>
+      <button class="btn btn-green btn-full" onclick="saveProfile()">Save Profile</button>
+    </div>
+  </div>
+</div>
+
+<!-- POST LISTING -->
+<div class="overlay" id="modal-post">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Post Item or Service</div><button class="modal-close" onclick="closeModal('modal-post')">X</button></div>
+    <div class="modal-body">
+      <div class="alert alert-error" id="post-error"></div>
+      <div class="form-group"><label>Title *</label><input type="text" id="post-title" placeholder="e.g. Samsung Galaxy A32 good condition"/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Category *</label>
+          <select id="post-cat">
+            <option value="">Select...</option>
+            <option>Electronics</option><option>Fashion</option><option>Furniture</option><option>Vehicles</option>
+            <option>Food and Drinks</option><option>Beauty</option><option>Nail Services</option><option>Hair Making</option>
+            <option>Photography</option><option>Graphic Design</option><option>Catering</option><option>Tailoring</option>
+            <option>Barbing</option><option>Makeup</option><option>Other Services</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Condition *</label>
+          <select id="post-cond">
+            <option value="">Select...</option>
+            <option>Brand New</option><option>Fairly Used</option><option>Nigerian Used</option><option>Service</option><option>For Parts</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Price (N) *</label><input type="number" id="post-price" placeholder="e.g. 5000"/></div>
+        <div class="form-group"><label>Old Price (N) - optional</label><input type="number" id="post-old-price" placeholder="e.g. 10000"/></div>
+      </div>
+      <div class="form-group"><label>Description *</label><textarea id="post-desc" placeholder="Describe your item or service in detail..."></textarea></div>
+      <div class="form-group"><label>Upload Image (JPG or PNG)</label>
+        <div class="upload-box" id="post-img-box" onclick="document.getElementById('post-img-file').click()">
+          <div id="post-img-placeholder"><div class="upload-box-label">Tap to upload photo</div><div class="upload-box-sub">JPG or PNG - Max 4MB</div></div>
+          <div id="post-img-preview" style="display:none;"><img id="post-img-thumb" style="max-height:120px;border-radius:8px;max-width:100%;"/></div>
+          <input type="file" id="post-img-file" accept="image/*" style="display:none;" onchange="handlePostImage(this)"/>
+        </div>
+      </div>
+      <div class="form-group"><label>Feature this listing at the top?</label>
+        <select id="post-featured"><option value="false">No - Regular listing</option><option value="true">Yes - Feature my listing</option></select>
+      </div>
+      <button class="btn btn-green btn-full" onclick="postListing()">Publish Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<div class="overlay" id="modal-story">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Add Story</div><button class="modal-close" onclick="closeModal('modal-story')">X</button></div>
+    <div class="modal-body">
+      <p class="modal-sub">Stories disappear after 24 hours. Share new stock, updates or anything!</p>
+      <div class="form-group"><label>Story Photo</label>
+        <div class="upload-box" onclick="document.getElementById('story-photo').click()"><div class="upload-box-label">Tap to upload story image</div><div class="upload-box-sub">JPG or PNG</div></div>
+        <input type="file" id="story-photo" accept="image/*" style="display:none;" onchange="handleStoryPhoto(this)"/>
+        <img id="story-photo-preview" style="display:none;width:100%;border-radius:9px;margin-top:8px;max-height:180px;object-fit:cover;"/>
+      </div>
+      <div class="form-group"><label>Caption (optional)</label><input type="text" id="story-caption" placeholder="What is this about?"/></div>
+      <button class="btn btn-green btn-full" onclick="publishStory()">Share Story</button>
+    </div>
+  </div>
+</div>
+
+<!-- LISTING DETAIL -->
+<div class="overlay" id="modal-detail">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title" id="detail-title">Details</div><button class="modal-close" onclick="closeModal('modal-detail')">X</button></div>
+    <div class="modal-body" id="detail-body"></div>
+  </div>
+</div>
+
+<!-- RATE -->
+<div class="overlay" id="modal-rate">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Rate this Seller</div><button class="modal-close" onclick="closeModal('modal-rate')">X</button></div>
+    <div class="modal-body">
+      <p class="modal-sub">How was your experience with this seller?</p>
+      <div class="star-rating" id="star-rating">
+        <button class="star-btn" onclick="selectStar(1)">*</button>
+        <button class="star-btn" onclick="selectStar(2)">*</button>
+        <button class="star-btn" onclick="selectStar(3)">*</button>
+        <button class="star-btn" onclick="selectStar(4)">*</button>
+        <button class="star-btn" onclick="selectStar(5)">*</button>
+      </div>
+      <div class="form-group"><label>Review (optional)</label><textarea id="rate-review" placeholder="Tell others about your experience..."></textarea></div>
+      <input type="hidden" id="rate-seller-id"/>
+      <button class="btn btn-green btn-full" onclick="submitRating()">Submit Rating</button>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT -->
+<div class="overlay" id="modal-report">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title" style="color:var(--red);">Report User</div><button class="modal-close" onclick="closeModal('modal-report')">X</button></div>
+    <div class="modal-body">
+      <p class="modal-sub">Report a scammer or suspicious user. Admin will review and take action.</p>
+      <div class="alert alert-error" id="report-error"></div>
+      <div class="alert alert-success" id="report-success"></div>
+      <input type="hidden" id="report-user-id"/>
+      <div class="form-group"><label>Reported User</label><input type="text" id="report-user-name" readonly style="background:var(--surf);"/></div>
+      <div class="form-group"><label>Reason *</label>
+        <select id="report-reason">
+          <option value="">Select reason...</option>
+          <option>Fake seller - Scammer</option>
+          <option>Selling fake or stolen products</option>
+          <option>Collected money and disappeared</option>
+          <option>Abusive or threatening behaviour</option>
+          <option>Spam or fake listings</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Details *</label><textarea id="report-details" placeholder="Explain what happened in detail. The more info, the better."></textarea></div>
+      <button class="btn btn-red btn-full" onclick="submitReport()">Submit Report</button>
+      <p style="font-size:.72rem;color:var(--gray);text-align:center;margin-top:10px;">Verified scammers will be banned. Their information can be shared with police if needed.</p>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW OTHER PROFILE -->
+<div class="overlay" id="modal-other-profile">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title" id="other-profile-title">Profile</div><button class="modal-close" onclick="closeModal('modal-other-profile')">X</button></div>
+    <div class="modal-body" id="other-profile-body"></div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="overlay" id="modal-admin-login">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title" style="color:var(--red);">Admin Access</div><button class="modal-close" onclick="closeModal('modal-admin-login')">X</button></div>
+    <div class="modal-body">
+      <div class="alert alert-error" id="admin-login-error"></div>
+      <div class="form-group"><label>Admin Password</label><input type="password" id="admin-password" placeholder="Enter admin password"/></div>
+      <button class="btn btn-red btn-full" onclick="adminLogin()">Enter Admin Panel</button>
+    </div>
+  </div>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer-overlay" id="disclaimer">
+  <div class="disclaimer-box">
+    <div class="disclaimer-header">
+      <h2>Important Safety Notice</h2>
+      <p style="opacity:.82;font-size:.8rem;">Please read carefully before using Abraka Online Market</p>
+    </div>
+    <div class="disclaimer-body">
+      <div class="disc-point"><div class="disc-icon danger">!</div><div class="disc-text">Abraka Online Market is a platform that connects buyers and sellers. We do <strong>NOT</strong> handle any money or payments.</div></div>
+      <div class="disc-point"><div class="disc-icon danger">X</div><div class="disc-text"><strong style="color:var(--red);">NEVER pay money online</strong> before receiving your goods. Anyone who pays before delivery does so at their own risk.</div></div>
+      <div class="disc-point"><div class="disc-icon ok">OK</div><div class="disc-text">Always use <strong>Payment on Delivery (POD)</strong>. Meet the seller in a safe, public place before paying any money.</div></div>
+      <div class="disc-point"><div class="disc-icon warn">!</div><div class="disc-text">Abraka Online Market and its owner are <strong>NOT legally responsible</strong> for any loss, scam or fraud between users. All transactions are solely between the buyer and seller.</div></div>
+      <div class="disc-point"><div class="disc-icon ok">TIP</div><div class="disc-text">Always check seller ratings and reviews before buying. Use the Report button immediately if you encounter a scammer.</div></div>
+      <label class="agree-label" for="disclaimer-check">
+        <input type="checkbox" id="disclaimer-check" onchange="document.getElementById('disclaimer-agree-btn').disabled=!this.checked"/>
+        <span>I have read and understood this notice. I agree that Abraka Online Market is not responsible for any transaction between users. I will always use Payment on Delivery.</span>
+      </label>
+      <button class="btn btn-green btn-full" id="disclaimer-agree-btn" disabled onclick="agreeDisclaimer()">I Agree - Enter Market</button>
+    </div>
+  </div>
+</div>
+
+<!-- STORY VIEWER -->
+<div class="story-viewer" id="story-viewer">
+  <div class="story-progress" id="story-progress"></div>
+  <div class="story-top">
+    <div class="story-top-av" id="story-viewer-av">?</div>
+    <div class="story-top-name" id="story-viewer-name">Name</div>
+    <button class="story-close" onclick="closeStoryViewer()">X</button>
+  </div>
+  <div class="story-content" id="story-viewer-content"></div>
+  <div class="story-caption" id="story-viewer-caption"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+</body>
+</html>
